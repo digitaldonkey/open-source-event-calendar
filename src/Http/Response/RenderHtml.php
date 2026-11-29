@@ -75,6 +75,17 @@ class RenderHtml extends RenderStrategyAbstract
      **/
     public function event_content($content)
     {
+        // Page builders can filter header, title bar, and footer content on an event page.
+        if (
+            is_singular(OSEC_POST_TYPE)
+            && (
+                ! in_the_loop()
+                || ! is_main_query()
+                || get_the_ID() !== get_queried_object_id()
+            )
+        ) {
+            return $content;
+        }
         if ( ! AppendContentController::factory($this->app)->append_content()) {
             $content = '';
         }
