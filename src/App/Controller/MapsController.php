@@ -59,12 +59,10 @@ class MapsController extends OsecBaseClass
             // Map search biasing
             $geocodingQueryParams = null;
             if ($this->app->settings->get('geo_region_biasing')) {
-                $locale = get_locale();
-                if (str_contains($locale, '_')) {
-                    $locale_arr = explode('_', $locale, 2);
-                    $locale = mb_strtolower(end($locale_arr));
+                $country = self::locale_country(get_locale());
+                if (null !== $country) {
+                    $geocodingQueryParams = ['countrycodes' => $country];
                 }
-                $geocodingQueryParams = ['countrycodes' => $locale];
             }
             $maps_backend_options = array_merge(
                 $this->default_js_params,
@@ -190,5 +188,25 @@ class MapsController extends OsecBaseClass
             [],
             OSEC_VERSION,
         );
+    }
+
+    /**
+     * The country of a WordPress locale, for the geocoder's countrycodes bias.
+     *
+     * Only a two-letter region counts (de_DE, de_DE_formal, pt_PT_ao90). A locale without one (ca, ja)
+     * or with a numeric region (es_419) gives null: the language code is not a country (ca is Canada).
+     *
+     * @param  string  $locale  WordPress locale, e.g. get_locale().
+     *
+     * @return string|null Lowercase ISO 3166-1 alpha-2 code, or null for no bias.
+     */
+    public static function locale_country(string $locale): ?string
+    {
+        $parts = explode('_', $locale);
+        if (isset($parts[1]) && preg_match('/^[A-Za-z]{2}$/', $parts[1])) {
+            return strtolower($parts[1]);
+        }
+
+        return null;
     }
 }
