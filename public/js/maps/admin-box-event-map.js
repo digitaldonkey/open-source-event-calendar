@@ -188,21 +188,33 @@ class GeocoderMap {
         }
 
         if (address.state || address.country) {
+            className = parts.length > 0 ? 'leaflet-control-geocoder-address-context' : '';
             parts.push('<span class="' + className + '">{state} {country}</span>');
         }
 
         return this.templateRender(parts.join(' '), address);
     }
 
+    /**
+     * Fills {placeholders} in an HTML template with HTML-escaped values.
+     *
+     * The values come from the geocoding service (OpenStreetMap data, editable by anyone), and the
+     * geocoder inserts the result with innerHTML, so every value is escaped like the library's own template.
+     *
+     * @param {string} str  HTML template with {key} placeholders.
+     * @param {Object} data Values by key; functions are called with data.
+     * @return {string} HTML.
+     */
     templateRender = (str, data) => {
+        const entities = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;', '`': '&#x60;'};
         return str.replace(/\{ *([\w_]+) *\}/g, (str, key) => {
             let value = data[key];
-            if (value === undefined) {
+            if (value === undefined || value === null) {
                 value = '';
             } else if (typeof value === 'function') {
                 value = value(data);
             }
-            return value;
+            return String(value).replace(/[&<>"'`]/g, (char) => entities[char]);
         });
     }
 }
