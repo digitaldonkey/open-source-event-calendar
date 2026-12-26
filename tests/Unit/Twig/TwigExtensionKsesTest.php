@@ -3,6 +3,7 @@
 namespace Osec\Tests\Unit\Twig;
 
 use Osec\App\Model\Date\DateFormatsFrontend;
+use Osec\Tests\Utilities\HtmlAssertTrait;
 use Osec\Tests\Utilities\TestBase;
 use Osec\Theme\ThemeLoader;
 use Twig\Error\RuntimeError;
@@ -16,6 +17,8 @@ use Twig\Error\RuntimeError;
  */
 class TwigExtensionKsesTest extends TestBase
 {
+    use HtmlAssertTrait;
+
     private function render(string $template, array $args): string
     {
         global $osec_app;
@@ -41,7 +44,18 @@ class TwigExtensionKsesTest extends TestBase
                 . '<a href="javascript:d()" onmouseover="e()">y</a><input onfocus="f()">',
         ]);
 
-        $this->assertSame('<p>x</p>b()<a href="d()">y</a>', $html);
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertDoesNotMatchRegularExpression('/\son[a-z]+=/i', $html);
+        $this->assertStringNotContainsString('javascript:', $html);
+        // Up to WordPress 7.1 the text of a removed <script> stays as text; WordPress 7.2 removes it with the tag.
+        $this->assertContains(
+            $this->html_tokens($html),
+            [
+                $this->html_tokens('<p>x</p>b()<a href="d()">y</a>'),
+                $this->html_tokens('<p>x</p><a href="d()">y</a>'),
+            ],
+            $html
+        );
     }
 
     public function test_named_list()

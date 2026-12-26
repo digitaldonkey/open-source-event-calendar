@@ -2,6 +2,7 @@
 
 namespace Osec\Tests\Unit\View;
 
+use Osec\Tests\Utilities\HtmlAssertTrait;
 use Osec\Tests\Utilities\TestBase;
 
 /**
@@ -14,15 +15,17 @@ use Osec\Tests\Utilities\TestBase;
  */
 class ShortcodePaginationKsesTest extends TestBase
 {
+    use HtmlAssertTrait;
+
     public function test_disabled_previous_page_button_keeps_its_attributes()
     {
         $this->go_to(get_permalink(self::factory()->post->create(['post_type' => 'page'])));
 
         $html = do_shortcode('[osec view="agenda"]');
 
-        $this->assertMatchesRegularExpression('#<button[^>]*\bai1ec-prev-page\b[^>]*>#', $html);
-        preg_match('#<button[^>]*\bai1ec-prev-page\b[^>]*>#', $html, $button);
-        $this->assertStringContainsString('disabled="disabled"', $button[0]);
-        $this->assertStringContainsString('aria-label="Previous page"', $button[0]);
+        $button = $this->tag_attributes($html, 'button', 'ai1ec-prev-page');
+        $this->assertNotNull($button, 'previous page button');
+        $this->assertArrayHasKey('disabled', $button);
+        $this->assertSame('Previous page', $button['aria-label']);
     }
 }

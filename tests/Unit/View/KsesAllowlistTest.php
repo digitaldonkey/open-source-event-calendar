@@ -2,6 +2,7 @@
 
 namespace Osec\Tests\Unit\View;
 
+use Osec\Tests\Utilities\HtmlAssertTrait;
 use Osec\Tests\Utilities\TestBase;
 
 /**
@@ -14,6 +15,8 @@ use Osec\Tests\Utilities\TestBase;
  */
 class KsesAllowlistTest extends TestBase
 {
+    use HtmlAssertTrait;
+
     public static function frontend(): array
     {
         return [
@@ -44,7 +47,7 @@ class KsesAllowlistTest extends TestBase
     public function test_frontend_markup_survives(string $html)
     {
         global $osec_app;
-        $this->assertSame($html, wp_kses($html, $osec_app->kses->allowed_html_frontend()));
+        $this->assertSameHtml($html, wp_kses($html, $osec_app->kses->allowed_html_frontend()));
     }
 
     /**
@@ -53,7 +56,7 @@ class KsesAllowlistTest extends TestBase
     public function test_backend_markup_survives(string $html)
     {
         global $osec_app;
-        $this->assertSame($html, wp_kses($html, $osec_app->kses->allowed_html_backend()));
+        $this->assertSameHtml($html, wp_kses($html, $osec_app->kses->allowed_html_backend()));
     }
 
     /**

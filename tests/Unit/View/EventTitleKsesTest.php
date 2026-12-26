@@ -5,6 +5,7 @@ namespace Osec\Tests\Unit\View;
 use Osec\App\Model\Date\DT;
 use Osec\App\Model\PostTypeEvent\Event;
 use Osec\App\View\Calendar\AgendaView;
+use Osec\Tests\Utilities\HtmlAssertTrait;
 use Osec\Tests\Utilities\TestBase;
 
 /**
@@ -16,6 +17,8 @@ use Osec\Tests\Utilities\TestBase;
  */
 class EventTitleKsesTest extends TestBase
 {
+    use HtmlAssertTrait;
+
     private function filtered_title(string $stored): string
     {
         global $osec_app, $wpdb;
@@ -54,8 +57,8 @@ class EventTitleKsesTest extends TestBase
 
     public function test_inline_formatting_is_kept()
     {
-        $this->assertSame(
-            'Fish &#038; <em>Chips</em> <strong>now</strong>',
+        $this->assertSameHtml(
+            'Fish &amp; <em>Chips</em> <strong>now</strong>',
             $this->filtered_title('Fish & <em>Chips</em> <strong>now</strong>')
         );
     }

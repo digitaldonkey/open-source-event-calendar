@@ -3,6 +3,7 @@
 namespace Osec\Tests\Unit\View;
 
 use Osec\App\View\Calendar\CalendarPageView;
+use Osec\Tests\Utilities\HtmlAssertTrait;
 use Osec\Tests\Utilities\TestBase;
 
 /**
@@ -15,6 +16,8 @@ use Osec\Tests\Utilities\TestBase;
  */
 class CalendarWidthTest extends TestBase
 {
+    use HtmlAssertTrait;
+
     private const BLOCK = '<!-- wp:open-source-event-calendar/osec-calendar-classic {"view":"month"%s} /-->';
 
     private string $saved_stylesheet;
@@ -117,11 +120,11 @@ class CalendarWidthTest extends TestBase
      */
     private function container_alignment(string $html): string
     {
-        $this->assertMatchesRegularExpression('#id="osec-container"\s+class="([^"]*)"#', $html);
-        preg_match('#id="osec-container"\s+class="([^"]*)"#', $html, $match);
+        $container = $this->tag_attributes($html, 'div', null, 'osec-container');
+        $this->assertNotNull($container, '#osec-container');
 
         return implode(' ', array_values(array_intersect(
-            preg_split('/\s+/', $match[1]),
+            preg_split('/\s+/', (string) ($container['class'] ?? '')),
             ['alignwide', 'alignfull', 'has-global-padding', 'osec-edge-padding']
         )));
     }
