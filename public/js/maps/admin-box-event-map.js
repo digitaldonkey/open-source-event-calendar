@@ -145,12 +145,8 @@ class GeocoderMap {
                 value = value.trim() + ', '
             }
         });
-        // Remove subsequent separators.
-        value = value.trim()
-            .replace(',, ', ', ')
-            .replace(/,$/, '')
-            .replace(/^, /, '')
-        return value
+        // Drop the empty parts between separators (no street, no district...).
+        return value.split(',').map((part) => part.trim()).filter(Boolean).join(', ');
     }
 
     updateWpForm (geocode){
@@ -173,19 +169,43 @@ class GeocoderMap {
         updateElement('osec_country_short', geocode.address.country_code);
     }
 
+    /**
+     * Nominatim address keys that name the street, in order of preference.
+     * Many places have no "road" but a square, pedestrian zone or path (e.g. "Pariser Platz").
+     * Keep in sync with the default of OSEC_GEOCODE_TO_ADDRESS_TEMPLATE.
+     */
+    static STREET_KEYS = ['road', 'square', 'pedestrian', 'footway', 'path'];
+
+    /**
+     * Nominatim address keys that name the place, largest first (as the city field of the event form).
+     * Keep in sync with the default of OSEC_GEOCODE_TO_ADDRESS_TEMPLATE.
+     */
+    static PLACE_KEYS = ['city', 'town', 'village', 'hamlet', 'municipality'];
+
+    /**
+     * The first of the given keys the address has a value for.
+     *
+     * @param {Object} address Nominatim address object.
+     * @param {string[]} keys Keys in order of preference.
+     * @return {string|undefined} The value.
+     */
+    static firstOf = (address, keys) => keys.map((key) => address[key]).find(Boolean);
+
     // Search Results template
     suggestionsTemplate = (NominatimResult) => {
         const address = NominatimResult.address;
+        const street = GeocoderMap.firstOf(address, GeocoderMap.STREET_KEYS);
+        const place = GeocoderMap.firstOf(address, GeocoderMap.PLACE_KEYS);
         let className;
         const parts = [];
-        if (address.road || address.building) {
-            parts.push('{building} {road} {house_number}');
+        if (street || address.building) {
+            parts.push('{building} {osec_street} {house_number}');
         }
 
-        if (address.city || address.town || address.village || address.hamlet) {
+        if (place) {
             className = parts.length > 0 ? 'leaflet-control-geocoder-address-detail' : '';
             parts.push(
-                '<span class="'  + className + '">{postcode} {city} {town} {village} {hamlet}</span>'
+                '<span class="'  + className + '">{postcode} {osec_place}</span>'
             );
         }
 
@@ -194,7 +214,7 @@ class GeocoderMap {
             parts.push('<span class="' + className + '">{state} {country}</span>');
         }
 
-        return this.templateRender(parts.join(' '), address);
+        return this.templateRender(parts.join(' '), {...address, osec_street: street, osec_place: place});
     }
 
     /**

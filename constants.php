@@ -552,6 +552,10 @@ function osec_initiate_constants($osec_base_dir, $osec_base_url)
      * Define how address is saved/displayed after location search.
      * @see https://nominatim.org/release-docs/develop/api/Lookup/
      *
+     * Comma separated keys of Nominatim's address object, in output order.
+     * "a|b" takes the first key the result has: a street can be a "road",
+     * but also a "square", "pedestrian" zone, "footway" or "path".
+     *
      * E.g:
      *   separator, translating into a comma.
      *   ISO3166-2-lvl4: "DE-BE"
@@ -570,7 +574,10 @@ function osec_initiate_constants($osec_base_dir, $osec_base_url)
     if (! defined('OSEC_GEOCODE_TO_ADDRESS_TEMPLATE')) {
         define(
             'OSEC_GEOCODE_TO_ADDRESS_TEMPLATE',
-            'road,house_number,separator,borough|suburb,separator,postcode,city,separator,state,separator,country'
+            'road|square|pedestrian|footway|path,house_number,separator,'
+            . 'borough|suburb,separator,'
+            . 'postcode,city|town|village|hamlet|municipality,separator,'
+            . 'state,separator,country'
         );
     }
 
