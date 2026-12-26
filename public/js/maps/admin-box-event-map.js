@@ -164,8 +164,10 @@ class GeocoderMap {
             venue.value = geocode.name;
         }
         updateElement('osec_address', geocode.display_name);
-        updateElement('osec_city', geocode.address.city);
-        updateElement('osec_province', geocode.address.borough);
+        const address = geocode.address;
+        // Smaller places have no "city"; borough/suburb are parts of a city, not its province.
+        updateElement('osec_city', address.city ?? address.town ?? address.village ?? address.hamlet ?? address.municipality);
+        updateElement('osec_province', address.state ?? address.province ?? address.region);
         updateElement('osec_postal_code', geocode.address.postcode);
         updateElement('osec_country', geocode.address.country);
         updateElement('osec_country_short', geocode.address.country_code);
