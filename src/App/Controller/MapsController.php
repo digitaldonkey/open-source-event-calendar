@@ -14,6 +14,11 @@ use Osec\Bootstrap\OsecBaseClass;
  */
 class MapsController extends OsecBaseClass
 {
+    /**
+     * Host of the public Nominatim service, used when no own service is set.
+     */
+    public const PUBLIC_NOMINATIM_HOST = 'nominatim.openstreetmap.org';
+
     protected $default_js_params = [
         'map_height'    => '20em',
         'map_max_zooom' => '19',
@@ -67,7 +72,11 @@ class MapsController extends OsecBaseClass
             $maps_backend_options = array_merge(
                 $this->default_js_params,
                 [
-                    'disable_autocompletion' => $this->app->settings->get('disable_autocompletion') ? 1 : 0,
+                    'geocoder_service_url' => self::sanitize_service_url(
+                        (string) $this->app->settings->get('geocoder_service_url')
+                    ),
+                    'search_as_you_type' => $this->app->settings->get('geocoder_search_as_you_type') ? 1 : 0,
+                    'suggest_timeout' => 1000,
                     'placeholder' => __('Search for location', 'open-source-event-calendar'),
                     'geocodingQueryParams' => $geocodingQueryParams,
                     'errorMessage' => __('Nothing found.', 'open-source-event-calendar'),
@@ -81,7 +90,11 @@ class MapsController extends OsecBaseClass
              * Lets you alter Leaflet map options on Event Edit.
              * You may change zoom levels, limit address search
              * by changing geocodingQueryParams and how address is converted from search result to Wp-form
-             * (address_template).
+             * (address_template). geocoder_service_url is the Nominatim-compatible service ('' = public
+             * Nominatim), search_as_you_type (1/0) searches while typing instead of on Enter,
+             * suggest_timeout is the pause in milliseconds after the last keystroke before that search
+             * (default 1000: the public Nominatim allows at most one request per second; lower it only
+             * for your own service).
              * Check out console.log(osec_leaflet_admin) at Event edit page.
              * @see: https://www.liedman.net/leaflet-control-geocoder/docs/interfaces/geocoders.NominatimOptions.html
              *
@@ -208,5 +221,43 @@ class MapsController extends OsecBaseClass
         }
 
         return null;
+    }
+
+    /**
+     * Cleans the address search service URL setting.
+     *
+     * The URL is called from the editor's browser, so only https is accepted. A trailing slash is added,
+     * because the geocoder appends the endpoint ("search") to it.
+     *
+     * @param  string  $url  Setting value.
+     *
+     * @return string Clean URL, or '' (public Nominatim) when empty or invalid.
+     */
+    public static function sanitize_service_url(string $url): string
+    {
+        $url = trim($url);
+        if ('' === $url) {
+            return '';
+        }
+        $clean = esc_url_raw($url, ['https']);
+        if ('' === $clean || ! wp_parse_url($clean, PHP_URL_HOST)) {
+            return '';
+        }
+
+        return trailingslashit($clean);
+    }
+
+    /**
+     * Whether a service URL setting means the public Nominatim service.
+     *
+     * @param  string  $url  Setting value ('' = default).
+     *
+     * @return bool
+     */
+    public static function is_public_nominatim(string $url): bool
+    {
+        $clean = self::sanitize_service_url($url);
+
+        return '' === $clean || self::PUBLIC_NOMINATIM_HOST === strtolower((string) wp_parse_url($clean, PHP_URL_HOST));
     }
 }

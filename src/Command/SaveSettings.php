@@ -2,6 +2,8 @@
 
 namespace Osec\Command;
 
+use Osec\App\Controller\MapsController;
+use Osec\App\Model\Notifications\NotificationAdmin;
 use Osec\App\View\Admin\AdminPageSettings;
 use Osec\Exception\Exception;
 use Osec\Http\Request\ParamType;
@@ -119,6 +121,8 @@ class SaveSettings extends SaveAbstract
             }
         }
 
+        $this->check_geocoder_settings();
+
         $new_options = $this->app->settings->get_options();
 
         /**
@@ -139,6 +143,45 @@ class SaveSettings extends SaveAbstract
             'url' => admin_url(OSEC_ADMIN_BASE_URL . '&page=' . AdminPageSettings::MENU_SLUG),
             'query_args' => ['updated' => 1],
         ];
+    }
+
+    /**
+     * Cleans the address search service URL and warns about settings that break Nominatim's usage policy.
+     *
+     * An invalid URL is replaced by '' (public Nominatim) with an error notice. Searching while typing
+     * on the public Nominatim service is kept (the admin's choice) with a warning notice.
+     *
+     * @return void
+     */
+    protected function check_geocoder_settings(): void
+    {
+        $settings      = $this->app->settings;
+        $notifications = NotificationAdmin::factory($this->app);
+        $url           = (string) $settings->get('geocoder_service_url');
+        $clean         = MapsController::sanitize_service_url($url);
+        if ($clean !== $url) {
+            $settings->set('geocoder_service_url', $clean);
+            if ('' !== trim($url) && '' === $clean) {
+                $notifications->store(
+                    '<p>' . esc_html__(
+                        'The address search service must be an https URL. The public Nominatim service is used.',
+                        'open-source-event-calendar'
+                    ) . '</p>',
+                    'error'
+                );
+            }
+        }
+        if ($settings->get('geocoder_search_as_you_type') && MapsController::is_public_nominatim($clean)) {
+            $notifications->store(
+                '<p>' . esc_html__(
+                    'Searching addresses while typing is on, but the address search uses the public Nominatim
+                    service, whose usage policy forbids this. Set your own address search service, or turn
+                    searching while typing off.',
+                    'open-source-event-calendar'
+                ) . '</p>',
+                'error'
+            );
+        }
     }
 
     /**

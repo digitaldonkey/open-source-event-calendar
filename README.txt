@@ -117,7 +117,19 @@ If you love truly open source software and don't mind to get your hands dirty yo
 OSEC may connect to OpenStreetMap to render maps. If you using maps feature make sure you agree with [Terms of Service](https://operations.osmfoundation.org/policies/)
 
 OSEC may connect to OpenStreetMap Nominatim geocoding API. [Terms of Service](https://operations.osmfoundation.org/policies/nominatim/).
-You may need to switch the servive on a heavy traffic site as Nominatim allows an *absolute maximum of 1 request per second*.
+The address search on the event edit page sends what the editor types from the editor's browser to this service.
+You may need to switch the service on a heavy traffic site as Nominatim allows an *absolute maximum of 1 request per second*.
+
+Settings, tab Location:
+
+* **Address search service (Nominatim API URL)**: empty uses the public Nominatim service. Enter the https URL of
+  your own Nominatim-compatible service to use that instead.
+* **Search addresses while typing**: off by default, the search runs when you press Enter. Nominatim's usage policy
+  forbids searching while typing on the public service, so turn it on only with your own service (OSEC shows a
+  warning otherwise). It searches one second after the last keystroke (from 3 characters); developers can change the
+  pause with `suggest_timeout` in the filter `osec_maps_backend_options_alter`.
+* **Use the configured region (WordPress locale) to bias the address search**: limits results to the country of
+  the site language, e.g. `en_US` to the US. Languages without a country (`ca`, `ja`) do not limit the search.
 
 Leaflet and leaflet-control-geocoder are bundled with the plugin, so rendering a map does not request
 them from a third party.

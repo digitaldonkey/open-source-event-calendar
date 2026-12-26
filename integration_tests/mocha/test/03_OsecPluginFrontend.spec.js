@@ -269,7 +269,8 @@ describe('Frontend tests', function(){
                     // Search on map
                     const mapSearchInput = await pageObject.getElement(By.css('#osec-map input[type="search"]'));
                     // Note: We put in German name but expect English result "Brandenburg Gate"
-                    await mapSearchInput.sendKeys('Brandenburger Tor, Pariser Platz 1, 10117 Berlin, Deutschland');
+                    // Enter starts the search (searching while typing is off by default, Nominatim policy).
+                    await mapSearchInput.sendKeys('Brandenburger Tor, Pariser Platz 1, 10117 Berlin, Deutschland', Key.ENTER);
                     await pageObject.waitToSeeWhatHappens(500, true);
                     // Click result
                     const resultSuggestion = await pageObject.getElement(By.css('#osec-map .leaflet-control-geocoder-alternatives li[data-result-index="0"]'));

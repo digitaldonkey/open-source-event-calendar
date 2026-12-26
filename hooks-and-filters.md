@@ -641,7 +641,7 @@ add_filter('osec_maps_backend_options_alter', $maps_backend_options);
 #### Description
 
 
-Lets you alter Leaflet map options on Event Edit. You may change zoom levels, limit address search by changing geocodingQueryParams and how address is converted from search result to Wp-form (address_template). Check out console.log(osec_leaflet_admin) at Event edit page. @see: https://www.liedman.net/leaflet-control-geocoder/docs/interfaces/geocoders.NominatimOptions.html
+Lets you alter Leaflet map options on Event Edit. You may change zoom levels, limit address search by changing geocodingQueryParams and how address is converted from search result to Wp-form (address_template). geocoder_service_url is the Nominatim-compatible service ('' = public Nominatim), search_as_you_type (1/0) searches while typing instead of on Enter, suggest_timeout is the pause in milliseconds after the last keystroke before that search (default 1000: the public Nominatim allows at most one request per second; lower it only for your own service). Check out console.log(osec_leaflet_admin) at Event edit page. @see: https://www.liedman.net/leaflet-control-geocoder/docs/interfaces/geocoders.NominatimOptions.html
 
 #### Parameters
 
@@ -659,7 +659,11 @@ Lets you alter Leaflet map options on Event Edit. You may change zoom levels, li
  * Lets you alter Leaflet map options on Event Edit.
  * You may change zoom levels, limit address search
  * by changing geocodingQueryParams and how address is converted from search result to Wp-form
- * (address_template).
+ * (address_template). geocoder_service_url is the Nominatim-compatible service ('' = public
+ * Nominatim), search_as_you_type (1/0) searches while typing instead of on Enter,
+ * suggest_timeout is the pause in milliseconds after the last keystroke before that search
+ * (default 1000: the public Nominatim allows at most one request per second; lower it only
+ * for your own service).
  * Check out console.log(osec_leaflet_admin) at Event edit page.
  * @see: https://www.liedman.net/leaflet-control-geocoder/docs/interfaces/geocoders.NominatimOptions.html
  *
@@ -5996,7 +6000,7 @@ add_filter('osec_maps_backend_options_alter', $maps_backend_options);
 #### Description
 
 
-Lets you alter Leaflet map options on Event Edit. You may change zoom levels, limit address search by changing geocodingQueryParams and how address is converted from search result to Wp-form (address_template). Check out console.log(osec_leaflet_admin) at Event edit page. @see: https://www.liedman.net/leaflet-control-geocoder/docs/interfaces/geocoders.NominatimOptions.html
+Lets you alter Leaflet map options on Event Edit. You may change zoom levels, limit address search by changing geocodingQueryParams and how address is converted from search result to Wp-form (address_template). geocoder_service_url is the Nominatim-compatible service ('' = public Nominatim), search_as_you_type (1/0) searches while typing instead of on Enter, suggest_timeout is the pause in milliseconds after the last keystroke before that search (default 1000: the public Nominatim allows at most one request per second; lower it only for your own service). Check out console.log(osec_leaflet_admin) at Event edit page. @see: https://www.liedman.net/leaflet-control-geocoder/docs/interfaces/geocoders.NominatimOptions.html
 
 #### Parameters
 
@@ -6014,7 +6018,11 @@ Lets you alter Leaflet map options on Event Edit. You may change zoom levels, li
  * Lets you alter Leaflet map options on Event Edit.
  * You may change zoom levels, limit address search
  * by changing geocodingQueryParams and how address is converted from search result to Wp-form
- * (address_template).
+ * (address_template). geocoder_service_url is the Nominatim-compatible service ('' = public
+ * Nominatim), search_as_you_type (1/0) searches while typing instead of on Enter,
+ * suggest_timeout is the pause in milliseconds after the last keystroke before that search
+ * (default 1000: the public Nominatim allows at most one request per second; lower it only
+ * for your own service).
  * Check out console.log(osec_leaflet_admin) at Event edit page.
  * @see: https://www.liedman.net/leaflet-control-geocoder/docs/interfaces/geocoders.NominatimOptions.html
  *

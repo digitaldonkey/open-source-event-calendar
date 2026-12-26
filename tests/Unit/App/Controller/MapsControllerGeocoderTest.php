@@ -33,4 +33,34 @@ class MapsControllerGeocoderTest extends TestBase
     {
         $this->assertSame($expected, MapsController::locale_country($locale));
     }
+
+    public static function service_url_provider(): array
+    {
+        return [
+            'empty'            => ['', ''],
+            'spaces'           => ['  ', ''],
+            'https'            => ['https://geo.example.org/nominatim', 'https://geo.example.org/nominatim/'],
+            'trailing slash'   => ['https://geo.example.org/', 'https://geo.example.org/'],
+            'http refused'     => ['http://geo.example.org/', ''],
+            'javascript'       => ['javascript:alert(1)', ''],
+            'no host'          => ['https://', ''],
+        ];
+    }
+
+    /**
+     * @dataProvider service_url_provider
+     */
+    public function test_sanitize_service_url(string $url, string $expected)
+    {
+        $this->assertSame($expected, MapsController::sanitize_service_url($url));
+    }
+
+    public function test_is_public_nominatim()
+    {
+        $this->assertTrue(MapsController::is_public_nominatim(''));
+        $this->assertTrue(MapsController::is_public_nominatim('https://nominatim.openstreetmap.org/'));
+        $this->assertTrue(MapsController::is_public_nominatim('https://NOMINATIM.openstreetmap.org'));
+        $this->assertTrue(MapsController::is_public_nominatim('http://own.example.org/'), 'invalid = default');
+        $this->assertFalse(MapsController::is_public_nominatim('https://own.example.org/'));
+    }
 }

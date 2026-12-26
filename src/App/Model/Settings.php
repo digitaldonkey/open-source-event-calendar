@@ -1008,13 +1008,36 @@ class Settings extends OsecBaseInitialized
                 ],
                 'default'  => true,
             ],
-            'disable_autocompletion' => [
+            'geocoder_service_url' => [
+                'type'     => 'string',
+                'renderer' => [
+                    'class' => 'Osec\Settings\Elements\SettingsInput',
+                    'tab'   => 'location',
+                    'label' => __('Address search service (Nominatim API URL)', 'open-source-event-calendar'),
+                    'type'  => 'url',
+                    'help'  => __(
+                        'Leave empty to use the public OpenStreetMap Nominatim service
+                            (https://nominatim.openstreetmap.org/). Enter the https URL of your own
+                            Nominatim-compatible service to use that instead. Searches go from the editor\'s
+                            browser directly to this service.',
+                        'open-source-event-calendar'
+                    ),
+                ],
+                'default'  => '',
+            ],
+            'geocoder_search_as_you_type' => [
                 'type'     => 'bool',
                 'renderer' => [
                     'class' => 'Osec\Settings\Elements\SettingsCheckbox',
                     'tab'   => 'location',
                     'label' => __(
-                        'Disable address autocomplete function',
+                        'Search addresses while typing',
+                        'open-source-event-calendar'
+                    ),
+                    'help'  => __(
+                        'Off: the address search runs when you press Enter. The usage policy of the public
+                            Nominatim service forbids searching while typing, so enable this only with your own
+                            address search service.',
                         'open-source-event-calendar'
                     ),
                 ],
@@ -1089,7 +1112,7 @@ class Settings extends OsecBaseInitialized
                     'tab'   => 'location',
                     'label' => __(
                         'Use the configured region (WordPress locale)
-                            to bias the address autocomplete function ',
+                            to bias the address search',
                         'open-source-event-calendar'
                     ),
                 ],

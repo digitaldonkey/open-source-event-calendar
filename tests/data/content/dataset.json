@@ -17,7 +17,7 @@
     "settings": {
       "week_start_day": 1,
       "show_location_in_title": false,
-      "disable_autocompletion": false,
+      "geocoder_search_as_you_type": false,
       "hide_maps_until_clicked": false
     }
   },

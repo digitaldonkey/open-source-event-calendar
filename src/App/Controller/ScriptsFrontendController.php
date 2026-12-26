@@ -426,7 +426,6 @@ class ScriptsFrontendController extends OsecBaseClass
                 'open-source-event-calendar'
             ),
             'cookie_path'                    => COOKIEPATH,
-            'disable_autocompletion'         => $settings->get('disable_autocompletion'),
             'end_must_be_after_start'        => __(
                 'The end date can\'t be earlier than the start date.',
                 'open-source-event-calendar'

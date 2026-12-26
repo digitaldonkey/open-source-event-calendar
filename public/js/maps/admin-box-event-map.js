@@ -20,12 +20,17 @@ class GeocoderMap {
         this.map = L.map('osec-map');
         this. marker = L.marker([this.lat_input.value, this.long_input.value]).addTo(this.map);
 
-        const geocoder = L.Control.Geocoder.nominatim({
+        const geocoderOptions = {
             geocodingQueryParams: this.options.geocodingQueryParams,
             htmlTemplate: this.suggestionsTemplate,
-        })
-        // Enable autocomplete after typing
-        geocoder.suggest = geocoder.geocode;
+        };
+        if (this.options.geocoder_service_url) {
+            geocoderOptions.serviceUrl = this.options.geocoder_service_url;
+        }
+        const geocoder = L.Control.Geocoder.nominatim(geocoderOptions);
+        // Search while typing only when enabled (setting "Search addresses while typing"), as Nominatim's
+        // usage policy forbids it. Otherwise no suggest at all: the control then searches on Enter only.
+        geocoder.suggest = Number(this.options.search_as_you_type) === 1 ? geocoder.geocode : null;
 
         // Add Search form to map.
         new L.Control.Geocoder({
@@ -36,8 +41,8 @@ class GeocoderMap {
             defaultMarkGeocode: false,
             // Minimum number characters before suggest functionality is used (if available from geocoder)
             suggestMinLength: 3,
-            // Number of milliseconds after typing stopped before suggest functionality is used (if available from geocoder)
-            suggestTimeout: 500,
+            // Milliseconds after typing stopped before searching while typing (filter osec_maps_backend_options_alter).
+            suggestTimeout: this.suggestTimeout(),
             geocoder
         })
         .on('markgeocode', this.onMarkGeoCode).addTo(this.map);
@@ -190,6 +195,17 @@ class GeocoderMap {
      * @return {string|undefined} The value.
      */
     static firstOf = (address, keys) => keys.map((key) => address[key]).find(Boolean);
+
+    /**
+     * Pause after the last keystroke before searching while typing.
+     *
+     * @return {number} Milliseconds from the suggest_timeout option; 1000 if missing or invalid.
+     */
+    suggestTimeout = () => {
+        const value = this.options.suggest_timeout;
+        const timeout = value === null || value === undefined || String(value).trim() === '' ? NaN : Number(value);
+        return Number.isFinite(timeout) && timeout >= 0 ? timeout : 1000;
+    }
 
     // Search Results template
     suggestionsTemplate = (NominatimResult) => {
