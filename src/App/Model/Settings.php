@@ -801,9 +801,12 @@ class Settings extends OsecBaseInitialized
                         'open-source-event-calendar'
                     ),
                     'help'  => __(
-                        'Try enabling this option if your calendar does not appear on the calendar page.
+                        'Try enabling this option if your calendar does not appear on the calendar page,
+                            or the event details do not appear on event pages.
                             It is needed for compatibility with a small number of themes that call
-                            <code>the_content()</code> from outside of The Loop. Leave disabled otherwise.',
+                            <code>the_content()</code> from outside of The Loop. Leave disabled otherwise,
+                            and always with page builders such as Avada: with this option on, event details
+                            can appear several times on event pages.',
                         'open-source-event-calendar'
                     ),
                 ],

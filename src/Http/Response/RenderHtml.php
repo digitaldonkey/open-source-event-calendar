@@ -76,10 +76,11 @@ class RenderHtml extends RenderStrategyAbstract
     public function event_content($content)
     {
         // Page builders can filter header, title bar, and footer content on an event page.
+        // "Skip in_the_loop() check" keeps themes working that call the_content() outside The Loop.
         if (
             is_singular(OSEC_POST_TYPE)
             && (
-                ! in_the_loop()
+                ! ($this->app->settings->get('skip_in_the_loop_check') || in_the_loop())
                 || ! is_main_query()
                 || get_the_ID() !== get_queried_object_id()
             )

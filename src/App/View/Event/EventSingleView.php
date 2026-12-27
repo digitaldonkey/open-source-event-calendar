@@ -62,7 +62,10 @@ class EventSingleView extends OsecBaseClass
 
         //  Wrap the content with itemprop "description".
         add_filter('the_content', function ($content) {
-            if (is_singular(OSEC_POST_TYPE) && in_the_loop() && is_main_query()) {
+            if (
+                is_singular(OSEC_POST_TYPE) && in_the_loop() && is_main_query()
+                && get_the_ID() === get_queried_object_id()
+            ) {
                 $content = '<div itemprop="description">' . $content . '</div>';
             }
             return $content;
