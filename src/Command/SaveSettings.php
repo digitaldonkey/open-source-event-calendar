@@ -27,6 +27,20 @@ class SaveSettings extends SaveAbstract
             wp_die('Invalid nonce');
         }
 
+        // Validation errors stop the save before any setting is written.
+        $error = $this->validation_error();
+        if (null !== $error) {
+            NotificationAdmin::factory($this->app)->store(
+                '<p>' . esc_html($error) . '</p>',
+                'notice notice-error is-dismissible'
+            );
+
+            return [
+                'url'        => admin_url(OSEC_ADMIN_BASE_URL . '&page=' . AdminPageSettings::MENU_SLUG),
+                'query_args' => [],
+            ];
+        }
+
         $options = $this->app->settings->get_options();
 
         // Add common handler for tags and categories
@@ -121,6 +135,12 @@ class SaveSettings extends SaveAbstract
             }
         }
 
+        // Confirm the save first: notices about single settings follow it and must not read as "not saved".
+        // The save notices use WordPress' notice classes; "is-dismissible" gets WordPress' close button.
+        NotificationAdmin::factory($this->app)->store(
+            '<p>' . esc_html__('Settings saved.', 'open-source-event-calendar') . '</p>',
+            'notice notice-success is-dismissible'
+        );
         $this->check_geocoder_settings();
 
         $new_options = $this->app->settings->get_options();
@@ -146,10 +166,56 @@ class SaveSettings extends SaveAbstract
     }
 
     /**
-     * Cleans the address search service URL and warns about settings that break Nominatim's usage policy.
+     * Checks the submitted values that must stop the whole save.
      *
-     * An invalid URL is replaced by '' (public Nominatim) with an error notice. Searching while typing
-     * on the public Nominatim service is kept (the admin's choice) with a warning notice.
+     * The address search service URL must be empty or a valid https URL, and a new or changed URL must answer
+     * like a Nominatim search API (one test search from the server). Otherwise nothing is saved, so the site
+     * never silently searches a wrong service. An unchanged URL is not checked again: a service that is briefly
+     * down must not block saving other settings.
+     *
+     * @return string|null Error message (translated, not escaped), or null when the values are valid.
+     */
+    protected function validation_error(): ?string
+    {
+        $url = RequestParser::get_param('geocoder_service_url', null);
+        if (null === $url || '' === trim((string) $url)) {
+            return null;
+        }
+        $clean = MapsController::sanitize_service_url((string) $url);
+        if ('' === $clean) {
+            return __(
+                'Settings not saved: the address search service must be an https URL,
+                    e.g. https://nominatim.example.org/.',
+                'open-source-event-calendar'
+            );
+        }
+        if (
+            $clean === $this->app->settings->get('geocoder_service_url')
+            || MapsController::is_public_nominatim($clean)
+        ) {
+            return null;
+        }
+        $reason = MapsController::nominatim_api_error($clean);
+        if (null !== $reason) {
+            return sprintf(
+                /* translators: 1: service URL, 2: reason, e.g. "the search answered with HTTP status 404" */
+                __(
+                    'Settings not saved: %1$s is not a Nominatim search API: %2$s.',
+                    'open-source-event-calendar'
+                ),
+                $clean,
+                $reason
+            );
+        }
+
+        return null;
+    }
+
+    /**
+     * Normalizes the address search service URL and warns about settings that break Nominatim's usage policy.
+     *
+     * The URL is valid here (validation_error() ran first); it gets its trailing slash. Searching while typing
+     * on the public Nominatim service is saved (the admin's choice) with a warning notice.
      *
      * @return void
      */
@@ -161,25 +227,28 @@ class SaveSettings extends SaveAbstract
         $clean         = MapsController::sanitize_service_url($url);
         if ($clean !== $url) {
             $settings->set('geocoder_service_url', $clean);
-            if ('' !== trim($url) && '' === $clean) {
-                $notifications->store(
-                    '<p>' . esc_html__(
-                        'The address search service must be an https URL. The public Nominatim service is used.',
-                        'open-source-event-calendar'
-                    ) . '</p>',
-                    'error'
-                );
-            }
         }
         if ($settings->get('geocoder_search_as_you_type') && MapsController::is_public_nominatim($clean)) {
+            // Links jump to the fields on the settings page (their ids).
+            $page = admin_url(OSEC_ADMIN_BASE_URL . '&page=' . AdminPageSettings::MENU_SLUG);
             $notifications->store(
-                '<p>' . esc_html__(
-                    'Searching addresses while typing is on, but the address search uses the public Nominatim
-                    service, whose usage policy forbids this. Set your own address search service, or turn
-                    searching while typing off.',
-                    'open-source-event-calendar'
+                '<p>' . sprintf(
+                    /*
+                     * translators: 1, 2: link to the setting "Search addresses while typing";
+                     * 3, 4: link to the setting "Address search service".
+                     */
+                    esc_html__(
+                        '%1$sSearch addresses while typing%2$s is on, but the address search uses the public
+                        Nominatim service, whose usage policy forbids this. Set %3$syour own address search
+                        service%4$s, or turn searching while typing off.',
+                        'open-source-event-calendar'
+                    ),
+                    '<a href="' . esc_url($page . '#geocoder_search_as_you_type') . '">',
+                    '</a>',
+                    '<a href="' . esc_url($page . '#geocoder_service_url') . '">',
+                    '</a>'
                 ) . '</p>',
-                'error'
+                'notice notice-warning is-dismissible'
             );
         }
     }

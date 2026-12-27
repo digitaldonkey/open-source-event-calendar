@@ -1015,6 +1015,12 @@ class Settings extends OsecBaseInitialized
                     'tab'   => 'location',
                     'label' => __('Address search service (Nominatim API URL)', 'open-source-event-calendar'),
                     'type'  => 'url',
+                    'pattern' => 'https://.+',
+                    'pattern_hint' => __(
+                        'Enter the https URL of a Nominatim-compatible address search service,
+                            e.g. https://nominatim.example.org/. Other services and http URLs are not accepted.',
+                        'open-source-event-calendar'
+                    ),
                     'help'  => __(
                         'Leave empty to use the public OpenStreetMap Nominatim service
                             (https://nominatim.openstreetmap.org/). Enter the https URL of your own
@@ -1111,8 +1117,8 @@ class Settings extends OsecBaseInitialized
                     'class' => 'Osec\Settings\Elements\SettingsCheckbox',
                     'tab'   => 'location',
                     'label' => __(
-                        'Use the configured region (WordPress locale)
-                            to bias the address search',
+                        'Limit the address search to the country of the site language
+                            (e.g. en_US: USA only)',
                         'open-source-event-calendar'
                     ),
                 ],

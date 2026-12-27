@@ -406,6 +406,7 @@ class KsesHelper extends OsecBaseClass
                     'disabled' => true,
                     'required' => true,
                     'pattern' => true,
+                    'title' => true,
                     'minlength' => true,
                     'maxlength' => true,
                 ],

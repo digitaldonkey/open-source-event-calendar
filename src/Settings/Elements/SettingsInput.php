@@ -41,7 +41,16 @@ class SettingsInput extends SettingsAbstract
         }
 
         $input_args = ['class' => $class];
-        $settings   = $this->app->settings;
+        // Browser-side check before submitting (the server validates again), e.g. https only for a URL.
+        // Browsers add the title to their "match the requested format" message, so it says what is expected.
+        if (isset($this->args['renderer']['pattern'])) {
+            $input_args['pattern'] = $this->args['renderer']['pattern'];
+            if (isset($this->args['renderer']['pattern_hint'])) {
+                // One line: browsers show line breaks of a title attribute as they are.
+                $input_args['title'] = trim(preg_replace('/\s+/', ' ', $this->args['renderer']['pattern_hint']));
+            }
+        }
+        $settings = $this->app->settings;
         if (true === $date) {
             $input_args += [
                 'data-date-weekstart' => $settings->get('week_start_day'),

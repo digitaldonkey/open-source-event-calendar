@@ -61,7 +61,7 @@ class MapsController extends OsecBaseClass
                 ['in_footer' => true]
             );
 
-            // Map search biasing
+            // Limit the address search to the country of the site language (Nominatim countrycodes filters).
             $geocodingQueryParams = null;
             if ($this->app->settings->get('geo_region_biasing')) {
                 $country = self::locale_country(get_locale());
@@ -204,14 +204,14 @@ class MapsController extends OsecBaseClass
     }
 
     /**
-     * The country of a WordPress locale, for the geocoder's countrycodes bias.
+     * The country of a WordPress locale, to limit the geocoder's search to it (countrycodes).
      *
      * Only a two-letter region counts (de_DE, de_DE_formal, pt_PT_ao90). A locale without one (ca, ja)
      * or with a numeric region (es_419) gives null: the language code is not a country (ca is Canada).
      *
      * @param  string  $locale  WordPress locale, e.g. get_locale().
      *
-     * @return string|null Lowercase ISO 3166-1 alpha-2 code, or null for no bias.
+     * @return string|null Lowercase ISO 3166-1 alpha-2 code, or null for no limit.
      */
     public static function locale_country(string $locale): ?string
     {
@@ -245,6 +245,60 @@ class MapsController extends OsecBaseClass
         }
 
         return trailingslashit($clean);
+    }
+
+    /**
+     * Checks that a service URL answers like a Nominatim search API.
+     *
+     * Sends one search, as the event editor does ("search?q=…&format=json"), and expects a JSON list of places.
+     * An empty list is fine (a regional instance may know no "Berlin"). Uses the normal WordPress HTTP API, not
+     * the "safe" variant: an own service in the intranet is valid, and only admins can set this URL.
+     *
+     * @param  string  $url  Clean service URL with trailing slash (sanitize_service_url()).
+     *
+     * @return string|null Why the service is not a Nominatim search API (translated, not escaped), or null if it is.
+     */
+    public static function nominatim_api_error(string $url): ?string
+    {
+        $response = wp_remote_get(
+            $url . 'search?' . http_build_query(
+                [
+                    'q'      => 'Berlin',
+                    'format' => 'json',
+                    'limit'  => 1,
+                ]
+            ),
+            [
+                'timeout'     => 5,
+                'redirection' => 2,
+                'headers'     => ['Accept' => 'application/json'],
+            ]
+        );
+        if (is_wp_error($response)) {
+            return sprintf(
+                /* translators: %s: error message of the HTTP request */
+                __('the service could not be reached (%s)', 'open-source-event-calendar'),
+                $response->get_error_message()
+            );
+        }
+        $code = (int) wp_remote_retrieve_response_code($response);
+        if (200 !== $code) {
+            return sprintf(
+                /* translators: %d: HTTP status code */
+                __('the search answered with HTTP status %d', 'open-source-event-calendar'),
+                $code
+            );
+        }
+        $places = json_decode(wp_remote_retrieve_body($response), true);
+        if (
+            ! is_array($places)
+            || ! array_is_list($places)
+            || ( [] !== $places && ! isset($places[0]['lat'], $places[0]['lon']) )
+        ) {
+            return __('the search did not answer with a list of places', 'open-source-event-calendar');
+        }
+
+        return null;
     }
 
     /**

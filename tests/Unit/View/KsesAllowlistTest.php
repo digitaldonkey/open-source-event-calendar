@@ -34,6 +34,7 @@ class KsesAllowlistTest extends TestBase
             'tooltip'             => ['<span class="wp-tooltip" role="tooltip">Move up</span>'],
             'required field'      => ['<input type="text" name="a" required="required">'],
             'coordinate pattern'  => ['<input type="text" name="lat" pattern="([-+]?\d\d+[\.]\d+)">'],
+            'pattern hint'        => ['<input type="url" name="u" pattern="https://.+" title="Only https URLs">'],
             'feed url length'     => ['<input type="url" name="u" minlength="10" maxlength="768">'],
             'theme screenshot'    => ['<img src="https://example.org/s.png" class="theme-screenshot" alt="">'],
             'theme action title'  => ['<a href="#" title="Activate">Activate</a>'],

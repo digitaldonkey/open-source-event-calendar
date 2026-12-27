@@ -123,13 +123,15 @@ You may need to switch the service on a heavy traffic site as Nominatim allows a
 Settings, tab Location:
 
 * **Address search service (Nominatim API URL)**: empty uses the public Nominatim service. Enter the https URL of
-  your own Nominatim-compatible service to use that instead.
+  your own Nominatim-compatible service to use that instead. When you change it, OSEC sends one test search from your
+  server; if the URL does not answer like a Nominatim search API, the settings are not saved.
 * **Search addresses while typing**: off by default, the search runs when you press Enter. Nominatim's usage policy
   forbids searching while typing on the public service, so turn it on only with your own service (OSEC shows a
   warning otherwise). It searches one second after the last keystroke (from 3 characters); developers can change the
   pause with `suggest_timeout` in the filter `osec_maps_backend_options_alter`.
-* **Use the configured region (WordPress locale) to bias the address search**: limits results to the country of
-  the site language, e.g. `en_US` to the US. Languages without a country (`ca`, `ja`) do not limit the search.
+* **Limit the address search to the country of the site language** (off by default): only results in that country,
+  e.g. `en_US` to the US. Languages without a country (`ca`, `ja`) do not limit the search. The site language says
+  nothing about where the site is: an English site in Berlin finds nothing in Berlin with this on.
 
 Leaflet and leaflet-control-geocoder are bundled with the plugin, so rendering a map does not request
 them from a third party.
