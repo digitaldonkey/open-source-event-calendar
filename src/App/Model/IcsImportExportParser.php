@@ -8,6 +8,7 @@ use Kigkonsult\Icalcreator\CalendarComponent;
 use Kigkonsult\Icalcreator\IcalInterface;
 use Kigkonsult\Icalcreator\Pc;
 use Kigkonsult\Icalcreator\Vcalendar;
+use Kigkonsult\Icalcreator\Util\VtimezonePopulateFactory;
 use Kigkonsult\Icalcreator\Vevent;
 use Osec\App\Model\Date\DT;
 use Osec\App\Model\Date\Timezones;
@@ -43,6 +44,13 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
      * Recurrence rule class. Contains filter method.
      */
     protected ?RepeatRuleToText $ruleFilter = null;
+
+    /**
+     * Timezones used by the events of the export running now, as keys. Each gets a VTIMEZONE.
+     *
+     * @var array<string, true>
+     */
+    protected array $export_timezones = [];
 
     /**
      * @var array $override_exclussions Format is [UID][] = ['post_id' => int, 'recurrence_id' => int|string|null].
@@ -1296,13 +1304,12 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
             $c->setXprop('X-WR-CALDESC', PlainText::decode(get_bloginfo('description')));
         }
 
-        // Timezone setup
+        // The site's timezone is only a display hint for the whole calendar; each event carries its own TZID.
         $tz = Timezones::factory($this->app)->get_default_timezone();
         if ($tz) {
             $c->setXprop('X-WR-TIMEZONE', $tz);
-            $tz_xprops = ['X-LIC-LOCATION' => $tz];
-            $c->vtimezonePopulate($tz, $tz_xprops);
         }
+        $this->export_timezones = [];
 
         $this->taxonomyAdapter = TaxonomyAdapter::factory($this->app);
         $post_ids              = [];
@@ -1318,7 +1325,51 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
                 $params
             );
         }
+        $this->add_vtimezones($c);
+
         return ltrim((string)$c->createCalendar());
+    }
+
+    /**
+     * Adds one VTIMEZONE per timezone the exported events use.
+     *
+     * Called after the events are added: iCalcreator takes the range of the daylight saving transitions it writes
+     * from the events' DTSTARTs, so each VTIMEZONE covers the events' own dates. UTC needs none (written as "Z").
+     *
+     * @param  Vcalendar  $calendar  Calendar holding the exported events.
+     *
+     * @return void
+     */
+    protected function add_vtimezones(Vcalendar $calendar): void
+    {
+        foreach (array_keys($this->export_timezones) as $timezone) {
+            if ('UTC' === $timezone) {
+                continue;
+            }
+            VtimezonePopulateFactory::processSingleTimezone($calendar, $timezone, ['X-LIC-LOCATION' => $timezone]);
+        }
+    }
+
+    /**
+     * The timezone an event is exported in: its own, or the site's if it has no valid named one.
+     *
+     * Dates are written as wall clock time in this zone with its TZID, so subscribers see the real moment and a
+     * repeating event follows the same daylight saving rules as on the site.
+     *
+     * @param  Event  $event  Event being exported.
+     *
+     * @return string Timezone identifier.
+     */
+    protected function export_timezone(Event $event): string
+    {
+        static $identifiers = null;
+        $identifiers ??= array_flip(DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC));
+        $timezone = (string)$event->get('timezone_name');
+        if ('UTC' === $timezone || isset($identifiers[$timezone])) {
+            return $timezone;
+        }
+
+        return Timezones::factory($this->app)->get_default_timezone();
     }
 
     /**
@@ -1340,7 +1391,9 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
     ) {
         $use_html = isset($params['no_html']) && $params['no_html'] === false;
 
-        $tz = Timezones::factory($this->app)->get_default_timezone();
+        // Every date of the event is formatted in its own timezone, whatever timezone the site displays it in.
+        $tz = $this->export_timezone($event);
+        $this->export_timezones[$tz] = true;
         $e = $calendar->newVevent();
 
         /* @var string $uid Unique ID */
@@ -1482,26 +1535,26 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
             if ($export) {
                 $e->setDtstart(
                     $this->sanitizeValue(
-                        $event->get('start')->format('Ymd')
+                        $event->get('start')->format('Ymd', $tz)
                     ),
                     $dtstart
                 );
                 $e->setDtend(
                     $this->sanitizeValue(
-                        $event->get('end')->format('Ymd')
+                        $event->get('end')->format('Ymd', $tz)
                     ),
                     $dtend
                 );
             } else {
                 $e->setDtstart(
                     $this->sanitizeValue(
-                        $event->get('start')->format('Ymd\T')
+                        $event->get('start')->format('Ymd\T', $tz)
                     ),
                     $dtstart
                 );
                 $e->setDtend(
                     $this->sanitizeValue(
-                        $event->get('end')->format('Ymd\T')
+                        $event->get('end')->format('Ymd\T', $tz)
                     ),
                     $dtend
                 );
@@ -1512,7 +1565,7 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
                 $dtend['TZID']   = $tz;
             }
             // This is used later.
-            $dtstartstring = $event->get('start')->format('Ymd\THis');
+            $dtstartstring = $event->get('start')->format('Ymd\THis', $tz);
             $e->setDtstart(
                 $this->sanitizeValue($dtstartstring),
                 $dtstart
@@ -1521,7 +1574,7 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
             if (false === (bool)$event->get('instant_event')) {
                 $e->setDtend(
                     $this->sanitizeValue(
-                        $event->get('end')->format('Ymd\THis')
+                        $event->get('end')->format('Ymd\THis', $tz)
                     ),
                     $dtend
                 );
@@ -1770,7 +1823,7 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
                 'VALUE' => 'DATE-TIME',
                 'TZID'  => $tz,
             ];
-            $dt_suffix = $event->get('start')->format('\THis');
+            $dt_suffix = $event->get('start')->format('\THis', $tz);
             foreach (
                 explode(',', $recurrence_dates) as $exdate
             ) {
@@ -1793,7 +1846,7 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
                 'VALUE' => 'DATE-TIME',
                 'TZID'  => $tz,
             ];
-            $dt_suffix = $event->get('start')->format('\THis');
+            $dt_suffix = $event->get('start')->format('\THis', $tz);
             $exdates = [];
             foreach (
                 explode(',', $exception_dates) as $exdate

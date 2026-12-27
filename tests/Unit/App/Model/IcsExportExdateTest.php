@@ -11,9 +11,9 @@ use Osec\Tests\Utilities\TestBase;
 /**
  * Excluded dates export as one EXDATE property: every date at the series' start time, in the series' timezone.
  *
- * The event uses the site's timezone, which the export writes as TZID for every event (an event in another
- * timezone currently gets the site's TZID too, a separate bug). The test site's timezone comes from
- * PHP's date.timezone (Europe/Berlin locally and in CI), so the expected line is built from it.
+ * The event uses the site's timezone (each event is written with its own TZID, see IcsExportTimezoneTest).
+ * The test site's timezone comes from PHP's date.timezone (Europe/Berlin locally and in CI), so the expected
+ * line is built from it.
  */
 class IcsExportExdateTest extends TestBase
 {
