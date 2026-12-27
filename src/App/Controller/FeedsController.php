@@ -151,10 +151,12 @@ class FeedsController extends OsecBaseClass
                     'Assign default time zone to events in UTC',
                     'open-source-event-calendar'
                 ),
-                'feed_import_timezone_info' => __(
-                    'Guesses the time zone of events that have none specified; recommended for Google Calendar feeds',
+                // One line: browsers show line breaks of a title attribute as they are.
+                'feed_import_timezone_info' => trim(preg_replace('/\s+/', ' ', __(
+                    'Events given in UTC get the feed\'s time zone (X-WR-TIMEZONE) or, without one, the site\'s.
+                        The time of the event does not change.',
                     'open-source-event-calendar'
-                ),
+                ))),
                 'add_tag_categories_label' => __(
                     'Import any tags/categories provided by feed, in addition those selected above',
                     'open-source-event-calendar'

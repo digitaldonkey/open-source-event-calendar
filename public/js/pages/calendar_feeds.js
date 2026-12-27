@@ -286,7 +286,7 @@ timely.define("domReady", [], function () {
             s = utils.make_alert(n.message, i);
         $(".osec_update_ics", r).button("reset"), $("#ics-alerts").append(s)
     }, s = function () {
-        $("#osec_feed_url").val(" ").prop("readonly", !1), $('#ai1ec-feeds-after input[type="checkbox"]').prop("checked", !1), $("#osec_feed_id").remove(), $("#osec_import_post_status").val($("#osec_import_post_status").data('default_value')), $("#osec_feed_category").select2("val", ""), $("#osec_feed_tags").select2("val", ""), $('[id^="ai1ec_feed_cfg_"]').select2("val", ""), $("#osec_ics_add_new, #osec_add_new_ics > i").removeClass("ai1ec-hidden"), $("#osec_ics_update").addClass("ai1ec-hidden"), $("#ics .ai1ec-alert").remove()
+        $("#osec_feed_url").val(" ").prop("readonly", !1), $('#ai1ec-feeds-after input[type="checkbox"]').prop("checked", function () { return this.defaultChecked; }), $("#osec_feed_id").remove(), $("#osec_import_post_status").val($("#osec_import_post_status").data('default_value')), $("#osec_feed_category").select2("val", ""), $("#osec_feed_tags").select2("val", ""), $('[id^="ai1ec_feed_cfg_"]').select2("val", ""), $("#osec_ics_add_new, #osec_add_new_ics > i").removeClass("ai1ec-hidden"), $("#osec_ics_update").addClass("ai1ec-hidden"), $("#ics .ai1ec-alert").remove()
     };
     return {handle_add_new_ics: n, handle_delete_ics: r, handle_update_ics: i, reset_form: s}
 }), timely.define("external_libs/select2", ["jquery_timely"], function (e) {
