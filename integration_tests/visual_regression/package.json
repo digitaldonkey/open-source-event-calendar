@@ -14,7 +14,7 @@
     "author": "digitaldonkey",
     "license": "Apache-2.0",
     "devDependencies": {
-        "@playwright/test": "1.63.0",
+        "@playwright/test": "1.66.1",
         "@stylistic/eslint-plugin": "5.10.0",
         "eslint": "10.13.0"
     }

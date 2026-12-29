@@ -10,6 +10,6 @@
     "lint:fix": "node ../../integration_tests/node_modules/eslint/bin/eslint.js . --fix"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0"
+    "@playwright/test": "1.66.1"
   }
 }
