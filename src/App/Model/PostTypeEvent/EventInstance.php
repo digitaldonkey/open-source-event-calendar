@@ -119,7 +119,7 @@ class EventInstance extends OsecBaseClass
              */
             $start_timezone = Timezones::factory($this->app)->get_name(
                 $event->get('start')->get_timezone()
-            );
+            ) ?: 'UTC';
             $events += $this->create_instances_by_recurrence(
                 $event,
                 $event_item,

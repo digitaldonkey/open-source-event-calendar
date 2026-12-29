@@ -539,7 +539,7 @@ class Timezones extends OsecBaseClass
             return $zone;
         }
 
-        if (is_null($zone) || (int) $zone === 0) {
+        if (is_null($zone) || (is_numeric($zone) && 0.0 === (float) $zone)) {
             return 'UTC';
         }
 

@@ -1,0 +1,32 @@
+iCalcreator 2.41.x: decide "is UTC" by the zone name only, as 2.40.x did.
+
+DateTimeZoneFactory::isUTCtimeZone() also treats every zone whose offset is 0 at the given date as UTC, and
+DateTimeFactory::setDate() (line 347) calls it without a date, so "now" decides. In winter Europe/London,
+Lisbon, Dublin, Canary, Faroe (and the Azores in summer) count as UTC: parsing turns their times into UTC,
+writing drops the TZID (Z or floating time) and VTIMEZONE comes out empty. Regression of OSEC 1.1.4
+(iCalcreator 2.40.10 -> 2.41.92). Upstream: https://github.com/iCalcreator/iCalcreator/issues/106
+Remove when upstream decides by name again.
+
+--- a/src/Util/DateTimeZoneFactory.php
++++ b/src/Util/DateTimeZoneFactory.php
+@@ -295,19 +295,7 @@
+             return ( empty((int) $timeZoneString ));
+         }
+         $timeZoneString = trim( $timeZoneString );
+-        if( self::isUtcTz( $timeZoneString )) {
+-            return true;
+-        }
+-        try {
+-            $tz = new DateTimeZone( $timeZoneString );
+-            if( 0 !== strcasecmp( $timeZoneString, $tz->getName() )) {
+-                throw new RuntimeException(); // ms timezone still accepted!!
+-            }
+-        }
+-        catch( Exception ) {
+-            return false;
+-        }
+-        return empty( $tz->getOffset( DateTimeFactory::factory( $dateTimeString, $timeZoneString )));
++        return self::isUtcTz( $timeZoneString );
+     }
+ 
+     /**

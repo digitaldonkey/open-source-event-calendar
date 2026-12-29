@@ -109,6 +109,9 @@ class IcsExportTimezoneTest extends TestBase
             'New York'      => ['America/New_York', 'DTSTART;TZID=America/New_York:20261120T180000'],
             'Tokyo'         => ['Asia/Tokyo', 'DTSTART;TZID=Asia/Tokyo:20261120T180000'],
             'UTC as Z'      => ['UTC', 'DTSTART:20261120T180000Z'],
+            // UTC+0 in winter: iCalcreator 2.41 wrote "…Z" (composer-patches/kigkonsult-icalcreator-utc-by-name.patch).
+            'London'        => ['Europe/London', 'DTSTART;TZID=Europe/London:20261120T180000'],
+            'Lisbon'        => ['Europe/Lisbon', 'DTSTART;TZID=Europe/Lisbon:20261120T180000'],
         ];
     }
 
@@ -185,6 +188,30 @@ class IcsExportTimezoneTest extends TestBase
         $this->assertStringContainsString("TZNAME:EDT\r\nDTSTART:20230312T020000", $zones[0][0]);
         preg_match_all('/^X-WR-TIMEZONE:[^\r\n]*/m', $ics, $calendar_timezone);
         $this->assertCount(1, $calendar_timezone[0]);
+    }
+
+    /**
+     * Zones at UTC+0 for part of the year keep their TZID and VTIMEZONE in winter and summer.
+     *
+     * iCalcreator 2.41 counts a zone as UTC when its offset is 0 (since OSEC 1.1.4): a winter London time became
+     * "…Z", a summer one floating, and the VTIMEZONE came out empty. Fixed by
+     * composer-patches/kigkonsult-icalcreator-utc-by-name.patch.
+     */
+    public function test_zone_at_utc_offset_zero_keeps_its_tzid()
+    {
+        $ics = $this->export([
+            $this->create('Europe/London', '2026-01-15 10:00:00'),
+            $this->create('Europe/London', '2026-07-15 10:00:00'),
+        ]);
+
+        $this->assertSame(
+            ['DTSTART;TZID=Europe/London:20260115T100000', 'DTSTART;TZID=Europe/London:20260715T100000'],
+            $this->lines($ics, 'DTSTART')
+        );
+        preg_match('/BEGIN:VTIMEZONE\r\nTZID:Europe\/London.*?END:VTIMEZONE/s', $ics, $zone);
+        $this->assertNotEmpty($zone);
+        $this->assertStringContainsString('BEGIN:STANDARD', $zone[0]);
+        $this->assertStringContainsString('BEGIN:DAYLIGHT', $zone[0]);
     }
 
     public function test_imported_event_round_trips_to_the_same_moment()

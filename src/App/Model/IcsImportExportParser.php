@@ -212,6 +212,7 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
         add_action('osec_event_value_too_long', $on_too_long);
         $uid_too_long   = 0;
         $uid_length     = Event::column_length('ical_uid');
+        $no_start       = 0;
 
         // Walk events.
         $walked = 0;
@@ -220,6 +221,12 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
             ++$walked;
             if (0 === $walked % 500) {
                 $this->release_runtime_cache();
+            }
+
+            // RFC 5545 requires DTSTART in a feed (no METHOD); without one there is no date to show.
+            if (! $e->getDtstart()) {
+                ++$no_start;
+                continue;
             }
 
             /* @var array $data Data to create Event */
@@ -600,6 +607,18 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
                 number_format_i18n($uid_length)
             );
         }
+        if ($no_start > 0) {
+            $output['messages'][] = sprintf(
+                /* translators: %s: number of events. */
+                _n(
+                    '%s event was not imported: it has no start date (DTSTART).',
+                    '%s events were not imported: they have no start date (DTSTART).',
+                    $no_start,
+                    'open-source-event-calendar'
+                ),
+                number_format_i18n($no_start)
+            );
+        }
         if ($too_long > 0) {
             $output['messages'][] = sprintf(
                 /* translators: %s: number of values. */
@@ -645,21 +664,6 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
     }
 
     /**
-     * Writes a recurrence rule into the exported event, if iCalcreator takes it.
-     *
-     * A rule the generator already refused is still stored on the event, so the
-     * export is the second place it surfaces. Exporting the event without the
-     * rule keeps the feed readable, and matches the calendar, which shows the
-     * event as a single occurrence for the same reason.
-     *
-     * @param  Vevent  $component  Event being exported.
-     * @param  string  $property  'RRULE' or 'EXRULE'.
-     * @param  array  $rule  Rule parts.
-     * @param  Event  $event  Event being exported.
-     *
-     * @return void
-     */
-    /**
      * Feed values are untrusted: plain text, addresses keep their line breaks, URLs lose unsafe schemes.
      *
      * The calendar's frontend rendering (twig.js) prints them without escaping.
@@ -684,19 +688,36 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
         return $data;
     }
 
+    /**
+     * Writes a recurrence rule into the exported event, if iCalcreator takes it.
+     *
+     * A rule the generator already refused is still stored on the event, so the
+     * export is the second place it surfaces. Exporting the event without the
+     * rule keeps the feed readable, and matches the calendar, which shows the
+     * event as a single occurrence for the same reason.
+     *
+     * @param  Vevent  $component  Event being exported.
+     * @param  string  $property  'RRULE' or 'EXRULE'.
+     * @param  array  $rule  Rule parts.
+     * @param  Event  $event  Event being exported.
+     * @param  array  $params  Property parameters; VALUE=DATE makes UNTIL a date (all-day series).
+     *
+     * @return void
+     */
     protected function export_recurrence_rule(
         Vevent $component,
         string $property,
         array $rule,
-        Event $event
+        Event $event,
+        array $params = []
     ): void {
         try {
             if ('EXRULE' === $property) {
-                $component->setExrule($this->sanitizeValue($rule));
+                $component->setExrule($this->sanitizeValue($rule), $params);
 
                 return;
             }
-            $component->setRrule($this->sanitizeValue($rule));
+            $component->setRrule($this->sanitizeValue($rule), $params);
         } catch (\InvalidArgumentException $exception) {
             /**
              * Fired when a stored recurrence rule cannot be exported.
@@ -865,12 +886,13 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
             }
 
             $parent   = new Event($this->app, $parent_id);
-            $timezone = Timezones::factory($this->app)->get_name($parent->get('start')->get_timezone());
+            $timezone = Timezones::factory($this->app)->get_name($parent->get('start')->get_timezone()) ?: 'UTC';
             $dates    = array_filter(explode(',', (string)$parent->get('exception_dates')));
             foreach ($children as $child) {
+                // Stored as Ymd\THis\Z like every other exclusion; an all-day RECURRENCE-ID keeps its date.
                 $dates[] = is_int($child['recurrence_id'])
                     ? $this->exclusion_date($child['recurrence_id'], $timezone)
-                    : $child['recurrence_id'];
+                    : $child['recurrence_id'] . 'T000000Z';
                 wp_update_post(
                     [
                         'ID'          => $child['post_id'],
@@ -1032,7 +1054,13 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
          *  - if it's not recognizes it might be an issue.
          */
         $event_timezone = $start_value_params['TZID'] ?? null;
-        if (!is_null($event_timezone) && !$this->isRecognizedTz($event_timezone)) {
+        // Microsoft Exchange/Outlook write Windows names ("Pacific Standard Time"); iCalcreator has already
+        // given the value the matching IANA zone, which is what counts.
+        if (
+            !is_null($event_timezone)
+            && !$this->isRecognizedTz($event_timezone)
+            && !$this->isRecognizedTz($start_value->getTimezone())
+        ) {
             throw new TimezoneException(
                 esc_html(
                     'Invalid event timezone: ' . $event_timezone
@@ -1097,8 +1125,12 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
              * No VTIMEZONE is needed because UTC is globally defined.
              * Consumers convert from UTC into local display time themselves.
              */
-            $is_utc = $date->getTimezone()
-                      && $date->getOffset() === 0;
+            // By name, not by offset: Europe/London, Lisbon, Dublin are at offset 0 in winter but are no UTC.
+            $is_utc = $date->getTimezone() && in_array(
+                strtoupper($date->getTimezone()->getName()),
+                ['UTC', 'Z', 'GMT', 'ETC/UTC', 'ETC/GMT', '+00:00'],
+                true
+            );
 
             if ($is_utc) {
                 $applied_timezone = 'UTC';
@@ -1327,7 +1359,11 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
         }
         $this->add_vtimezones($c);
 
-        return ltrim((string)$c->createCalendar());
+        // VALUE=DATE only made iCalcreator write an all-day UNTIL as a date; RRULE and EXRULE take no VALUE parameter.
+        // A property name always starts a line, folding never splits it.
+        $ics = ltrim((string)$c->createCalendar());
+
+        return preg_replace('/^(RRULE|EXRULE);VALUE=DATE:/m', '$1:', $ics) ?? $ics;
     }
 
     /**
@@ -1404,13 +1440,14 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
         // =========================
         // = Summary & description =
         // =========================
+        // Calendar apps get the text as written: no curly quotes or dashes from wptexturize().
         $e->setSummary(
             $this->sanitizeValue(
                 html_entity_decode(
-                    apply_filters(
-                        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+                    EventContentView::without_texturize(
                         'the_title',
-                        $event->get('post')->post_title
+                        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+                        fn() => apply_filters('the_title', $event->get('post')->post_title)
                     ),
                     ENT_QUOTES,
                     'UTF-8'
@@ -1426,7 +1463,7 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
 
         $content = apply_filters(
             'osec_the_content',
-            EventContentView::factory($this->app)->get_filtered_content($event->get('post'))
+            EventContentView::factory($this->app)->get_filtered_content($event->get('post'), true, false)
         );
         $content = str_replace(']]>', ']]&gt;', $content);
 
@@ -1802,63 +1839,65 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
         }
 
         // add rrule to exported calendar
+        // An all-day series needs UNTIL as a date; iCalcreator writes one only with VALUE=DATE (removed in export()).
+        $rule_params = $event->is_allday() ? ['VALUE' => 'DATE'] : [];
         if (! empty($rrule) && ! isset($rrule['RDATE'])) {
-            $this->export_recurrence_rule($e, 'RRULE', $rrule, $event);
+            $this->export_recurrence_rule($e, 'RRULE', $rrule, $event, $rule_params);
         }
         // add exrule to exported calendar
         if (! empty($exrule) && ! isset($exrule['EXDATE'])) {
-            $this->export_recurrence_rule($e, 'EXRULE', $exrule, $event);
+            $this->export_recurrence_rule($e, 'EXRULE', $exrule, $event, $rule_params);
         }
 
         // ===================
         // = Exception dates =
         // ===================
-        // For all day events that use a date as DTSTART, date must be supplied
-        // For other other events which use DATETIME, we must use that as well
-        // We must also match the exact starting time
-        $recurrence_dates = $event->get('recurrence_dates');
-        $recurrence_dates = $this->filterRule($recurrence_dates);
-        if (! empty($recurrence_dates)) {
-            $params    = [
-                'VALUE' => 'DATE-TIME',
-                'TZID'  => $tz,
-            ];
-            $dt_suffix = $event->get('start')->format('\THis', $tz);
-            foreach (
-                explode(',', $recurrence_dates) as $exdate
-            ) {
-                // date-time string in EXDATES is formatted as 'Ymd\THis\Z', that
-                // means - in UTC timezone, thus we use `format_to_gmt` here.
-                $exdate = new DT($exdate);
-                $e->setRdate(
-                    [$exdate->format_to_gmt('Ymd') . $dt_suffix],
-                    $params
-                );
-            }
+        // Same value type as DTSTART: a date for an all-day series, else the series' start time in its timezone.
+        $stored            = (string)$this->filterRule($event->get('recurrence_dates'));
+        [$values, $params] = $this->recurrence_date_values($stored, $event, $tz);
+        foreach ($values as $value) {
+            $e->setRdate([$value], $params);
         }
-
-        // Exclusions handling
-
-        $exception_dates = $event->get('exception_dates');
-        $exception_dates = $this->filterRule($exception_dates);
-        if (! empty($exception_dates)) {
-            $params    = [
-                'VALUE' => 'DATE-TIME',
-                'TZID'  => $tz,
-            ];
-            $dt_suffix = $event->get('start')->format('\THis', $tz);
-            $exdates = [];
-            foreach (
-                explode(',', $exception_dates) as $exdate
-            ) {
-                // date-time string in EXDATES is formatted as 'Ymd\THis\Z', that
-                // means - in UTC timezone, thus we use `format_to_gmt` here.
-                $exdate = new DT($exdate);
-                $exdates[] = $exdate->format_to_gmt('Ymd') . $dt_suffix;
-            }
-            $e->setExdate($exdates, $params);
+        $stored            = (string)$this->filterRule($event->get('exception_dates'));
+        [$values, $params] = $this->recurrence_date_values($stored, $event, $tz);
+        if ($values) {
+            $e->setExdate($values, $params);
         }
         return $calendar;
+    }
+
+    /**
+     * RDATE or EXDATE values of an event and their parameters, from the stored dates.
+     *
+     * Stored dates carry the date in the series' own timezone; only that date part counts (see
+     * exclusion_date()), so a value stored without time (all-day overrides before 1.2.3) reads the same.
+     *
+     * @param  string  $stored  Comma separated stored dates.
+     * @param  Event  $event  The series.
+     * @param  string  $tz  Timezone the event is exported in.
+     *
+     * @return array{0: string[], 1: array} Values and property parameters.
+     */
+    protected function recurrence_date_values(string $stored, Event $event, string $tz): array
+    {
+        $dates = [];
+        foreach (explode(',', $stored) as $date) {
+            if (preg_match('/^\s*(\d{8})/', $date, $match)) {
+                $dates[] = $match[1];
+            }
+        }
+        if ($event->is_allday()) {
+            return [$dates, ['VALUE' => 'DATE']];
+        }
+        $time = $event->get('start')->format('\THis', $tz);
+
+        return [
+            array_map(fn($date) => $date . $time, $dates),
+            [
+                'VALUE' => 'DATE-TIME',
+                'TZID'  => $tz,
+            ],
+        ];
     }
 
     /**

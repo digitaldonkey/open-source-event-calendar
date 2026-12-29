@@ -110,7 +110,7 @@ class EventEditing extends OsecBaseClass
 
         $timezone_input = RequestParser::get_param('osec_timezone_name', null);
         if ($timezone_input) {
-            $timezone_input = Timezones::factory($this->app)->get_name($timezone_input);
+            $timezone_input = Timezones::factory($this->app)->get_name($timezone_input) ?: 'UTC';
         }
         $event->set('allday', RequestParser::get_param('osec_all_day_event', false, ParamType::Bool));
 

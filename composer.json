@@ -80,6 +80,9 @@
             "louis1021/sg-i-calendar": {
                 "PHP 8.1.x compatibility fixes": "composer-patches/louis1021--sg-i-calendar-8.1.patch",
                 "PHP 8.2.x compatibility fixes": "composer-patches/louis1021--sg-i-calendar-8.2.patch"
+            },
+            "kigkonsult/icalcreator": {
+                "Decide UTC by zone name only (London-type zones, regression of 2.41)": "composer-patches/kigkonsult-icalcreator-utc-by-name.patch"
             }
         },
         "installer-paths": {

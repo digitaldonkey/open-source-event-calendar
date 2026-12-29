@@ -70,10 +70,11 @@ class EventContentView extends OsecBaseClass
      *
      * @param  object  $event_post  WP_Post or search result row with all wp_posts columns.
      * @param  bool  $allow_strict  Whether "Strict compatibility content filtering" applies here.
+     * @param  bool  $texturize  False to leave out wptexturize() (curly quotes, dashes), e.g. for the ICS export.
      *
      * @return string Filtered content.
      */
-    public function get_filtered_content(object $event_post, bool $allow_strict = true): string
+    public function get_filtered_content(object $event_post, bool $allow_strict = true, bool $texturize = true): string
     {
         // Search results are stdClass rows; get_post() wraps them without a query.
         $event_post = get_post($event_post);
@@ -82,7 +83,7 @@ class EventContentView extends OsecBaseClass
         }
         $strict = $allow_strict && $this->app->settings->get('strict_compatibility_content_filtering');
         // Content is part of the key: views may alter post_content (e.g. hidden content image) before filtering.
-        $key = $event_post->ID . ':' . (int) $strict . ':' . md5($event_post->post_content);
+        $key = $event_post->ID . ':' . (int) $strict . ':' . (int) $texturize . ':' . md5($event_post->post_content);
         $cached = $this->filteredContent->get($key);
         if (null !== $cached) {
             return $cached;
@@ -93,9 +94,16 @@ class EventContentView extends OsecBaseClass
         $appendController->set_append_content(false);
         ++$this->filteringDepth;
         try {
-            $content = $strict
-                ? $this->apply_strict_filters($event_post->post_content)
-                : $this->apply_content_filters_in_post_context($event_post);
+            if ($strict) {
+                $content = $this->apply_strict_filters($event_post->post_content, $texturize);
+            } elseif ($texturize) {
+                $content = $this->apply_content_filters_in_post_context($event_post);
+            } else {
+                $content = self::without_texturize(
+                    'the_content',
+                    fn() => $this->apply_content_filters_in_post_context($event_post)
+                );
+            }
         } finally {
             --$this->filteringDepth;
             $appendController->set_append_content($previousAppend);
@@ -162,7 +170,49 @@ class EventContentView extends OsecBaseClass
         }
     }
 
-    private function apply_strict_filters(string $content): string
+    /**
+     * Runs a callback while wptexturize() is unhooked from a filter.
+     *
+     * Afterwards the callbacks of that priority are added back in their previous order, so the filter runs as
+     * before. WordPress' own switch, the run_wptexturize filter, is read once per request and cannot be turned
+     * back on, so it is not used here.
+     *
+     * @param  string  $hook  Filter name, e.g. the_title or the_content.
+     * @param  callable  $callback  Code to run without texturize.
+     *
+     * @return mixed What the callback returns.
+     */
+    public static function without_texturize(string $hook, callable $callback): mixed
+    {
+        global $wp_filter;
+
+        $priority = has_filter($hook, 'wptexturize');
+        if (false === $priority) {
+            return $callback();
+        }
+        $callbacks = $wp_filter[$hook]->callbacks[$priority];
+        remove_filter($hook, 'wptexturize', $priority);
+        try {
+            return $callback();
+        } finally {
+            foreach ($callbacks as $item) {
+                remove_filter($hook, $item['function'], $priority);
+            }
+            foreach ($callbacks as $item) {
+                add_filter($hook, $item['function'], $priority, $item['accepted_args']);
+            }
+        }
+    }
+
+    /**
+     * Applies the strict filter list to event content.
+     *
+     * @param  string  $content  Raw post content.
+     * @param  bool  $texturize  False to skip wptexturize().
+     *
+     * @return string Filtered content.
+     */
+    private function apply_strict_filters(string $content, bool $texturize = true): string
     {
         /**
          * Alter Event content strict-filters in use.
@@ -185,6 +235,9 @@ class EventContentView extends OsecBaseClass
             ]
         );
         foreach ((array) $filters as $filter) {
+            if (! $texturize && 'wptexturize' === $filter) {
+                continue;
+            }
             if (is_callable($filter)) {
                 $content = (string) call_user_func($filter, $content);
             }
