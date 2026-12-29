@@ -314,10 +314,12 @@ describe('Frontend tests', function(){
                         'Location country is set'
                     )
 
+                    // Berlin is a city-state without a state, so the province stays empty and the district
+                    // (Nominatim's "borough") stays in the address line.
                     const address = textArray.join("\n")
                     pageObject.assert.equal(
                         address,
-                        'Pariser Platz 1\n10117 Berlin\nMitte',
+                        'Pariser Platz 1, Mitte\n10117 Berlin',
                         'Address as expected'
                     );
 
