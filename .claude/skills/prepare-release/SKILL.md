@@ -100,7 +100,9 @@ still expected.
      Paramètres). Drafts nobody fluent has checked stay `#, fuzzy` (not used at runtime). The maintainer
      checks German; Spanish and French need a fluent reviewer.
    - Check: `msgfmt --check --statistics` per `.po`, placeholders (`%s`, `%1$s`), HTML tags and leading/trailing
-     spaces as in the original. Rebuild the `.mo`: `/usr/local/bin/wp i18n make-mo languages/`.
+     spaces as in the original. Rebuild each `.mo` with GNU `msgfmt -o <file>.mo <file>.po`, **not**
+     `wp i18n make-mo`: make-mo writes `fuzzy` drafts into the `.mo`, so unchecked text reaches sites (seen
+     2026-12-29). Check: `msgunfmt <file>.mo | grep -c '^msgid '` = translated count + 1 (header).
    - After the release: upload the checked `.po` on translate.wordpress.org (the plugin's Stable sub-project,
      "Import Translations"; a Project Translation Editor can import them as Current). Language packs from there
      take precedence over the bundled files.
