@@ -59,6 +59,24 @@ abstract class SaveAbstract extends CommandAbstract
         return false;
     }
 
+    /**
+     * Stops the request unless the current user may save: manage_osec_options, which the settings and theme
+     * options screens both require.
+     *
+     * The nonce only proves the request came from the form; the capability decides who may submit it.
+     *
+     * @return void
+     */
+    protected function verify_capability(): void
+    {
+        if (! current_user_can('manage_osec_options')) {
+            wp_die(
+                esc_html__('Sorry, you are not allowed to change these settings.', 'open-source-event-calendar'),
+                403
+            );
+        }
+    }
+
     public function setRenderStrategy(RequestParser $request): void
     {
         $this->renderStrategy = RenderRedirect::factory($this->app);

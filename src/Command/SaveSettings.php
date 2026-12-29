@@ -26,6 +26,7 @@ class SaveSettings extends SaveAbstract
         if (! $nonce || wp_verify_nonce($nonce, key($this->action)) !== 1) {
             wp_die('Invalid nonce');
         }
+        $this->verify_capability();
 
         // Validation errors stop the save before any setting is written.
         $error = $this->validation_error();

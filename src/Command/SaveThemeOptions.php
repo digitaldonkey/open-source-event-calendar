@@ -30,6 +30,7 @@ class SaveThemeOptions extends SaveAbstract
         ) {
             wp_die('Invalid nonce');
         }
+        $this->verify_capability();
         $variables = [];
         $rejected  = [];
         $isReset = RequestParser::has_param(AdminPageThemeOptions::RESET_ID);
