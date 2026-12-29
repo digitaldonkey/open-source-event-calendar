@@ -303,6 +303,10 @@ Those wishing to contribute to the development of this project, please see the [
 
 ## Upgrade Notice
 
+= 1.2.3 =
+
+ICS subscriptions show events from other time zones at the right time; subscribers will see them move. OSEC no longer changes your site timezone: if an earlier version did, check Settings > General. Address search in the editor runs on Enter. Recommended for all sites.
+
 = 1.2.2 =
 
 New searchable category and tag filters. Custom calendar themes with their own categories.twig or tags.twig: update them (an admin notice names them). Fixes ICS feeds (ampersands, line folding, excluded dates) and names showing HTML entities. Recommended for all sites.

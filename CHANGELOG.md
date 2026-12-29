@@ -1,3 +1,28 @@
+= 1.2.3 =
+
+**Highlights**
+
+* ICS feeds: every event is exported in its own time zone. Subscribers no longer see events from other time zones hours off (on a Berlin site a New York event was 6 hours early); affected events move to their correct time
+* Event editor: the address search runs when you press Enter, as the public Nominatim service's usage policy requires. New settings for your own address search service and for searching while typing
+
+**Fixes**
+
+* Site timezone: OSEC no longer overwrites it with the server's time zone. A site with a fixed offset ("UTC+10") runs the calendar in UTC, and a notice explains why
+* ICS feeds: time zones are kept by name. Europe/London, Lisbon and Dublin no longer turn into UTC in winter; old names (Asia/Calcutta, US/Eastern), Windows names from Exchange/Outlook and "/Europe/Stockholm" from Evolution import with their zone
+* ICS feeds: events without a start date are skipped and counted instead of failing the import
+* ICS export: all-day series end and skip the right days; titles and descriptions are exported as written, without curly quotes
+* Feeds: new feeds give events in UTC the feed's or the site's time zone by default, so repeating events follow daylight saving time
+* Event pages: no more duplicate event details with page builders such as Avada (#92)
+* Event editor: address suggestions are escaped (a crafted place name could run script); street, town and province land in the right fields; the country limit applies only when the site language has a country
+* Settings: saving is confirmed and needs administrator rights (`manage_osec_options`), also for Theme Options; an address search service URL is tested before it is saved
+
+**Developers**
+
+* Settings: `disable_autocompletion` removed (no script read it); new `geocoder_service_url` and `geocoder_search_as_you_type`; `suggest_timeout` in the filter `osec_maps_backend_options_alter`
+* The default `OSEC_GEOCODE_TO_ADDRESS_TEMPLATE` takes the first street and place key the address has (`road|square|…`, `city|town|…`)
+* iCalcreator is patched to decide UTC by zone name (upstream issue #106)
+* Tested up to WordPress 7.2
+
 = 1.2.2 =
 
 **Highlights**
