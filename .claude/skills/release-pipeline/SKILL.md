@@ -40,10 +40,8 @@ uncommitted edit is silently restored and the tree comes back clean. The stale c
 
 **Not gated, though shipped in `OSEC_RELEASE_WHITE_LIST`:**
 
-- **`languages/`** - stale as of 2026-09-24. The committed `.pot` carries `POT-Creation-Date: 2025-05-20`
-  and `Project-Id-Version: … 1.0.2` with 512 msgids; `wp i18n make-pot` yields 569. Strings added since
-  (e.g. the recurrence-truncated notice) are absent, so they are untranslatable in all three locales, and
-  the `.po` files sit at 512 too. `a58d837b` hand-edited 4 lines of the `.pot` rather than regenerating it.
+- **`languages/`** - no check compares the `.pot` with the code. Regenerating it and the de/es/fr `.po` is step 7
+  ("Translations") of skill `prepare-release`; it was missed for 1.2.1 to 1.2.3 (last `.pot`: `28685ca2`, 1.2.0).
 - **`calendar_block/build/`** - tracked output of `wp-scripts build` from `calendar_block/src/`. In sync
   today (both last touched by `1d6c041f`), but nothing stops the next `src/` edit shipping a stale bundle.
 
