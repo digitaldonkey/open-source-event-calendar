@@ -37,219 +37,215 @@ msgstr "digitaldonkey, Time.ly Network Inc"
 msgid "https://github.com/digitaldonkey"
 msgstr "https://github.com/digitaldonkey"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:103
+#: src/App/View/Admin/AdminPageAddEvent.php:104
 msgid "Base recurrence event"
 msgstr "événement de récurrence de base"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:115
+#: src/App/View/Admin/AdminPageAddEvent.php:116
 msgid "Modified recurrence events"
 msgstr "Événements de récurrence modifiés"
 
-#: src/App/Model/PostTypeEvent/EventEditing.php:332
-#: src/App/View/Admin/AdminPageAddEvent.php:432
+#: src/App/Model/PostTypeEvent/EventEditing.php:387
+#: src/App/View/Admin/AdminPageAddEvent.php:434
 msgid "Contact name:"
 msgstr "Nom du contact :"
 
-#: src/App/Model/PostTypeEvent/EventEditing.php:333
-#: src/App/View/Admin/AdminPageAddEvent.php:434
+#: src/App/Model/PostTypeEvent/EventEditing.php:388
+#: src/App/View/Admin/AdminPageAddEvent.php:436
 msgid "Phone:"
 msgstr "Téléphone:"
 
-#: src/App/Model/PostTypeEvent/EventEditing.php:334
-#: src/App/View/Admin/AdminPageAddEvent.php:436
+#: src/App/Model/PostTypeEvent/EventEditing.php:389
+#: src/App/View/Admin/AdminPageAddEvent.php:438
 msgid "E-mail:"
 msgstr "E-mail:"
 
-#: src/App/Model/PostTypeEvent/EventEditing.php:335
-#: src/App/View/Admin/AdminPageAddEvent.php:438
+#: src/App/Model/PostTypeEvent/EventEditing.php:390
+#: src/App/View/Admin/AdminPageAddEvent.php:440
 msgid "Website URL:"
 msgstr "URL du site Web :"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:79
+#: src/App/View/Admin/AdminPageAddEvent.php:80
 msgid "Event cost and Tickets"
 msgstr "Coût de l'événement et billets"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:408
+#: src/App/View/Admin/AdminPageAddEvent.php:410
 msgid "Cost"
 msgstr "Coût"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:410
+#: src/App/View/Admin/AdminPageAddEvent.php:412
 msgid "Free event"
 msgstr "Événement gratuit"
 
-#: src/App/Controller/ScriptsFrontendController.php:438
-#: src/App/View/Admin/AdminPageAddEvent.php:416
+#: src/App/Controller/ScriptsFrontendController.php:437
+#: src/App/View/Admin/AdminPageAddEvent.php:418
 msgid "Registration URL:"
 msgstr "URL d'inscription :"
 
-#: src/App/Controller/ScriptsFrontendController.php:439
-#: src/App/Model/PostTypeEvent/EventEditing.php:336
-#: src/App/View/Admin/AdminPageAddEvent.php:415
+#: src/App/Controller/ScriptsFrontendController.php:438
+#: src/App/Model/PostTypeEvent/EventEditing.php:391
+#: src/App/View/Admin/AdminPageAddEvent.php:417
 msgid "Buy Tickets URL:"
 msgstr "URL pour acheter des billets :"
 
-#: src/App/Model/PostTypeEvent/EventEditing.php:330
-#: src/App/View/Admin/AdminPageAddEvent.php:378
+#: src/App/Model/PostTypeEvent/EventEditing.php:385
+#: src/App/View/Admin/AdminPageAddEvent.php:380
 msgid "Venue name:"
 msgstr "Nom du lieu :"
 
-#: src/App/Model/PostTypeEvent/EventEditing.php:331
-#: src/App/View/Admin/AdminPageAddEvent.php:380
+#: src/App/Model/PostTypeEvent/EventEditing.php:386
+#: src/App/View/Admin/AdminPageAddEvent.php:382
 msgid "Address:"
 msgstr "Adresse:"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:385
+#: src/App/View/Admin/AdminPageAddEvent.php:387
 msgid "Latitude:"
 msgstr "Latitude:"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:387
+#: src/App/View/Admin/AdminPageAddEvent.php:389
 msgid "Longitude:"
 msgstr "Longitude:"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:56
+#: src/App/View/Admin/AdminPageAddEvent.php:57
 msgid "Event date and time"
 msgstr "Date et heure de l'événement"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:304
+#: src/App/View/Admin/AdminPageAddEvent.php:306
 msgid "All-day event"
 msgstr "Événement d'une journée entière"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:308
+#: src/App/View/Admin/AdminPageAddEvent.php:310
 msgid "No end time"
 msgstr "Pas de fin"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:311
+#: src/App/View/Admin/AdminPageAddEvent.php:313
 msgid "Start date / time"
 msgstr "Date/heure de début"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:315
+#: src/App/View/Admin/AdminPageAddEvent.php:317
 msgid "End date / time"
 msgstr "Date/heure de fin"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:319
+#: src/App/View/Admin/AdminPageAddEvent.php:321
 msgid "Time zone"
 msgstr "Fuseau horaire"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:320
+#: src/App/View/Admin/AdminPageAddEvent.php:322
 msgid "Choose your time zone"
 msgstr "Choisissez votre fuseau horaire"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:328
+#: src/App/View/Admin/AdminPageAddEvent.php:330
 msgid "Repeat"
 msgstr "Répéter"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:336
+#: src/App/View/Admin/AdminPageAddEvent.php:338
 msgid "Exclude"
 msgstr "Exclure"
 
-#: src/App/Controller/FeedsController.php:816
+#: src/App/Controller/FeedsController.php:812
 msgid "Hourly"
 msgstr "Horaire"
 
-#: src/App/Controller/FeedsController.php:817
+#: src/App/Controller/FeedsController.php:813
 msgid "Twice Daily"
 msgstr "Deux fois par jour"
 
-#: src/App/Controller/FeedsController.php:818
+#: src/App/Controller/FeedsController.php:814
 #: src/App/View/Admin/AdminDateRepeatBox.php:80
 #: src/App/View/RepeatRuleToText.php:84
 msgid "Daily"
 msgstr "Tous les jours"
 
-#: src/App/Controller/FeedsController.php:161
+#: src/App/Controller/FeedsController.php:164
 msgid "iCalendar/.ics Feed URL:"
 msgstr "URL du flux iCalendar/.ics :"
 
-#: src/App/Controller/FeedsController.php:164
+#: src/App/Controller/FeedsController.php:167
 msgid "Tag with"
 msgstr "Étiquette avec"
 
-#: src/App/Controller/FeedsController.php:165
+#: src/App/Controller/FeedsController.php:168
 msgid "Allow comments"
 msgstr "Autoriser les commentaires"
 
-#: src/App/Controller/FeedsController.php:166
+#: src/App/Controller/FeedsController.php:169
 msgid "Yes"
 msgstr "Oui"
 
-#: src/App/Controller/FeedsController.php:167
+#: src/App/Controller/FeedsController.php:170
 msgid "No"
 msgstr "Non"
 
-#: src/App/Controller/FeedsController.php:168
+#: src/App/Controller/FeedsController.php:171
 msgid "Show map"
 msgstr "Afficher la carte"
 
-#: src/App/Controller/FeedsController.php:169
+#: src/App/Controller/FeedsController.php:172
 msgid "Keep original events categories and tags"
 msgstr "Conservez les catégories et les étiquettes d'événements d'origine."
 
-#: src/App/Controller/FeedsController.php:173
+#: src/App/Controller/FeedsController.php:176
 msgid "On refresh, preserve previously imported events that are missing from the feed"
 msgstr "Lors de l'actualisation, conserver les événements précédemment importés qui sont absents du flux."
 
-#: src/App/Controller/FeedsController.php:153
-msgid "Guesses the time zone of events that have none specified; recommended for Google Calendar feeds"
-msgstr "Détermine le fuseau horaire des événements pour lesquels aucun fuseau horaire n'est spécifié ; recommandé pour les flux Google Agenda."
-
-#: src/App/Controller/FeedsController.php:149
+#: src/App/Controller/FeedsController.php:150
 msgid "Assign default time zone to events in UTC"
 msgstr "Attribuer un fuseau horaire par défaut aux événements en UTC"
 
-#: src/App/Controller/FeedsController.php:185
+#: src/App/Controller/FeedsController.php:188
 msgid "Refreshing&#8230;"
 msgstr "Rafraîchissant…"
 
-#: src/App/Controller/FeedsController.php:186
+#: src/App/Controller/FeedsController.php:189
 msgid "Refresh"
 msgstr "Rafraîchir"
 
-#: src/App/Controller/FeedsController.php:187
-#: src/App/View/Admin/AdminPageAddEvent.php:152
-#: src/App/View/Admin/AdminPageAddEvent.php:454
+#: src/App/Controller/FeedsController.php:190
+#: src/App/View/Admin/AdminPageAddEvent.php:153
+#: src/App/View/Admin/AdminPageAddEvent.php:456
 #: src/App/View/Calendar/AbstractView.php:101
 msgid "Edit"
 msgstr "Modifier"
 
-#: src/App/Controller/FeedsController.php:188
+#: src/App/Controller/FeedsController.php:191
 msgid "Removing&#8230;"
 msgstr "Suppression…"
 
-#: src/App/Controller/FeedsController.php:189
+#: src/App/Controller/FeedsController.php:192
 msgid "Remove"
 msgstr "Retirer"
 
-#: src/App/Controller/FeedsController.php:145
+#: src/App/Controller/FeedsController.php:146
 msgid "Check for new events"
 msgstr "Consultez les nouveaux événements"
 
-#: src/App/Controller/FeedsController.php:146
+#: src/App/Controller/FeedsController.php:147
 msgid "Allow comments on imported events"
 msgstr "Autoriser les commentaires sur les événements importés"
 
-#: src/App/Controller/FeedsController.php:148
+#: src/App/Controller/FeedsController.php:149
 msgid "Show map on imported events"
 msgstr "Afficher la carte des événements importés"
 
-#: src/App/Controller/FeedsController.php:157
+#: src/App/Controller/FeedsController.php:160
 msgid "Import any tags/categories provided by feed, in addition those selected above"
 msgstr "Importez toutes les étiquettes/catégories fournies par le flux, en plus de celles sélectionnées ci-dessus."
 
-#: src/App/Controller/FeedsController.php:181
+#: src/App/Controller/FeedsController.php:184
 #: src/App/View/Admin/AdminDateRepeatBox.php:119
 msgid "Cancel"
 msgstr "Annuler"
 
-#: src/App/Controller/FeedsController.php:182
+#: src/App/Controller/FeedsController.php:185
 #: src/App/View/Admin/AdminDateRepeatBox.php:115
 msgid "Please wait&#8230;"
 msgstr "S&#39;il vous plaît, attendez…"
 
-#: src/App/Controller/FeedsController.php:183
+#: src/App/Controller/FeedsController.php:186
 msgid "Add new subscription"
 msgstr "Ajouter un nouvel abonnement"
 
-#: src/App/Controller/FeedsController.php:184
+#: src/App/Controller/FeedsController.php:187
 msgid "Update subscription"
 msgstr "Mettre à jour son abonnement"
 
@@ -301,7 +297,7 @@ msgid "Current theme preview"
 msgstr "Aperçu du thème actuel"
 
 #: src/App/View/Admin/AdminPageManageThemes.php:64
-#: src/App/View/Admin/AdminThemeList.php:325
+#: src/App/View/Admin/AdminThemeList.php:326
 #: src/App/View/Calendar/AgendaView.php:212
 msgid "Tags:"
 msgstr "Étiquettes :"
@@ -525,17 +521,17 @@ msgstr "Fond de la date"
 msgid "Today background"
 msgstr "Aujourd'hui, contexte"
 
-#: src/App/Controller/FeedsController.php:365
+#: src/App/Controller/FeedsController.php:361
 msgid "Another import process in progress. Please try again later."
 msgstr "Une autre importation est en cours. Veuillez réessayer plus tard."
 
 #. translators: WP error message
-#: src/App/Controller/FeedsController.php:564
+#: src/App/Controller/FeedsController.php:560
 #, php-format
 msgid "WP error trying to fetch. Error message: %s"
 msgstr "Erreur WordPress lors de la tentative de récupération. Message d'erreur : %s"
 
-#: src/App/Controller/FeedsController.php:581
+#: src/App/Controller/FeedsController.php:577
 msgid ""
 "Calendar data could not be fetched. If your URL is valid and contains an iCalendar resource,\n"
 "                        this is likely the result of a temporary server error and time may resolve this issue"
@@ -545,24 +541,24 @@ msgstr ""
 "il s'agit probablement d'une erreur serveur temporaire ; le temps devrait résoudre le problème."
 
 #. translators: 1: number, 2: plural number.
-#: src/App/Controller/FeedsController.php:609
+#: src/App/Controller/FeedsController.php:605
 #, php-format
 msgid "Imported %s event"
 msgid_plural "Imported %s events"
 msgstr[0] "Événement %s importé"
 msgstr[1] "Événements %s importés"
 
-#: src/App/Controller/FeedsController.php:638
-#: src/App/Controller/FeedsController.php:772
+#: src/App/Controller/FeedsController.php:634
+#: src/App/Controller/FeedsController.php:768
 msgid "Invalid ICS feed ID"
 msgstr "ID de flux ICS invalide"
 
-#: src/App/Controller/FeedsController.php:692
+#: src/App/Controller/FeedsController.php:688
 msgid "Feed deleted"
 msgstr "Flux supprimé"
 
 #. translators: Number of deleted events
-#: src/App/Controller/FeedsController.php:764
+#: src/App/Controller/FeedsController.php:760
 #, php-format
 msgid "Deleted %d events"
 msgstr "%d événements supprimés"
@@ -587,11 +583,11 @@ msgstr "Conserver les événements"
 msgid "Remove Events"
 msgstr "Supprimer les événements"
 
-#: src/App/Controller/FeedsController.php:972
+#: src/App/Controller/FeedsController.php:977
 msgid "User not allowed to manage feeds."
 msgstr "L'utilisateur n'est pas autorisé à gérer les flux."
 
-#: src/App/Controller/FeedsController.php:1010
+#: src/App/Controller/FeedsController.php:1015
 msgid "Invalid parameter"
 msgstr "Paramètre invalide"
 
@@ -631,12 +627,12 @@ msgstr ""
 "lors de l'enregistrement du CSS généré."
 
 #. translators: filename
-#: src/App/Controller/LessController.php:184
+#: src/App/Controller/LessController.php:188
 #, php-format
 msgid "Could not map SASS import \"%1$s\" at theme \"%2$s\""
 msgstr "Impossible de mapper l'importation SASS « %1$s » au thème « %2$s »."
 
-#: src/App/Controller/RestController.php:154
+#: src/App/Controller/RestController.php:202
 msgid "Not allowed"
 msgstr "Interdit"
 
@@ -705,11 +701,11 @@ msgstr ""
 "\n"
 "<br>Statut de la requête : #STATUT# <br>Erreur rencontrée : #ERREUR#"
 
-#: src/App/Controller/ScriptsFrontendController.php:430
+#: src/App/Controller/ScriptsFrontendController.php:429
 msgid "The end date can't be earlier than the start date."
 msgstr "La date de fin ne peut pas être antérieure à la date de début."
 
-#: src/App/Controller/ScriptsFrontendController.php:434
+#: src/App/Controller/ScriptsFrontendController.php:433
 msgid "For week and day view, you must select an interval of at least 6 hours."
 msgstr "Pour afficher les données par semaine et par jour, vous devez sélectionner un intervalle d'au moins 6 heures."
 
@@ -761,27 +757,19 @@ msgstr "Décalage manuel"
 msgid "Choose your timezone"
 msgstr "Choisissez votre fuseau horaire"
 
-#. translators: Link options-general timezone settings
-#: src/App/Model/Date/Timezones.php:463
-#, php-format
-msgid "Please select site timezone in %s <em>Timezone</em> dropdown menu."
-msgstr "Veuillez sélectionner le fuseau horaire du site dans le menu déroulant %s <em>Fuseau horaire</em>."
-
-#: src/App/Model/Date/Timezones.php:452
-#: src/App/Model/Date/Timezones.php:468
 #: src/App/View/Admin/AdminPageSettings.php:80
 #: src/App/View/Admin/AdminPageSettings.php:81
 msgid "Settings"
 msgstr "Paramètres"
 
 #. translators: 1: chosen timezone 2: calculated timezone
-#: src/App/Model/Date/Timezones.php:557
+#: src/App/Model/Date/Timezones.php:569
 #, php-format
 msgid "Selected timezone \"UTC%1$s\" will be treated as %2$s."
 msgstr "Le fuseau horaire sélectionné « UTC%1$s » sera traité comme %2$s."
 
 #. translators: 1: Timezone offset 2: LinkOpen 3: LinkClose
-#: src/App/Model/Date/Timezones.php:611
+#: src/App/Model/Date/Timezones.php:623
 #, php-format
 msgid "Timezone \"UTC%1$s\" is not recognized. Please %2$suse valid%3$s timezone name, until then events will be created in UTC timezone."
 msgstr "Le fuseau horaire « UTC%1$s » n'est pas reconnu. Veuillez %2$sutiliser un nom de fuseau horaire valide%3$s. En attendant, les événements seront créés en UTC."
@@ -796,30 +784,30 @@ msgstr "GMT%1$s:%2$s"
 msgid "Got it – dismiss this"
 msgstr "Compris – ignorez ceci"
 
-#: src/App/Model/PostTypeEvent/EditPostActions.php:26
-#: src/App/Model/PostTypeEvent/EditPostActions.php:46
+#: src/App/Model/PostTypeEvent/EditPostActions.php:27
+#: src/App/Model/PostTypeEvent/EditPostActions.php:47
 msgid "Clone"
 msgstr "Cloner"
 
-#: src/App/Model/PostTypeEvent/EditPostActions.php:45
+#: src/App/Model/PostTypeEvent/EditPostActions.php:46
 msgid "Make new copy of event"
 msgstr "Créer une nouvelle copie de l'événement"
 
-#: src/App/Model/PostTypeEvent/EditPostActions.php:50
+#: src/App/Model/PostTypeEvent/EditPostActions.php:51
 msgid "Copy to a new draft"
 msgstr "Copier dans un nouveau brouillon"
 
-#: src/App/Model/PostTypeEvent/EditPostActions.php:51
+#: src/App/Model/PostTypeEvent/EditPostActions.php:52
 msgid "Clone to Draft"
 msgstr "Cloner en brouillon"
 
 #. translators: Parent event title
-#: src/App/Model/PostTypeEvent/EventParent.php:320
+#: src/App/Model/PostTypeEvent/EventParent.php:327
 #, php-format
 msgid "Edit &#8220;%s&#8221;"
 msgstr "Modifier « %s »"
 
-#: src/App/Model/PostTypeEvent/EventParent.php:328
+#: src/App/Model/PostTypeEvent/EventParent.php:336
 msgid "Base Event"
 msgstr "Événement de base"
 
@@ -1043,15 +1031,15 @@ msgstr "ISO 8601 (aaaa-m-j)"
 msgid "Dotted (d.m.yyyy)"
 msgstr "Pointillé (j.m.aaaa)"
 
-#: src/App/Model/Settings.php:866
+#: src/App/Model/Settings.php:869
 msgid "Move calendar into this DOM element"
 msgstr "Déplacer le calendrier dans cet élément DOM"
 
-#: src/App/Model/Settings.php:817
+#: src/App/Model/Settings.php:820
 msgid "Use frontend rendering."
 msgstr "Utiliser le rendu frontal."
 
-#: src/App/Model/Settings.php:911
+#: src/App/Model/Settings.php:914
 msgid "Display print icon"
 msgstr "Icône d'impression affichée"
 
@@ -1384,7 +1372,7 @@ msgstr "Vous n'avez qu'un seul thème installé pour le moment."
 msgid "Only the active theme is available to you. Contact the <em>%s</em> administrator to add more themes."
 msgstr "Seul le thème actif est disponible. Contactez l'administrateur <em>%s</em> pour ajouter d'autres thèmes."
 
-#: src/App/View/Admin/AdminThemeList.php:327
+#: src/App/View/Admin/AdminThemeList.php:328
 msgid "Activate"
 msgstr "Activer"
 
@@ -1414,7 +1402,7 @@ msgid "Categories:"
 msgstr "Catégories :"
 
 #. translators: View Name
-#: src/App/View/Calendar/CalendarPageView.php:163
+#: src/App/View/Calendar/CalendarPageView.php:164
 #, php-format
 msgid ""
 "Calendar was unable to initialize %s view and has reverted to Agenda view.\n"
@@ -1460,23 +1448,23 @@ msgstr "Abonnez-vous à ce calendrier dans MS Outlook"
 msgid "Subscribe to this calendar in Apple Calendar/iCal"
 msgstr "Abonnez-vous à ce calendrier dans Apple Calendar/iCal"
 
-#: src/App/View/Calendar/CalendarTaxonomyView.php:76
+#: src/App/View/Calendar/CalendarTaxonomyView.php:95
 msgid "Clear category filter"
 msgstr "Effacer le filtre de catégorie"
 
-#: src/App/View/Calendar/CalendarTaxonomyView.php:77
-#: src/App/View/Event/EventSingleView.php:230
-#: src/Settings/Elements/SettingsCatsTagsFilter.php:48
+#: src/App/View/Calendar/CalendarTaxonomyView.php:96
+#: src/App/View/Event/EventSingleView.php:241
+#: src/Settings/Elements/SettingsCatsTagsFilter.php:49
 msgid "Categories"
 msgstr "Catégories"
 
-#: src/App/View/Calendar/CalendarTaxonomyView.php:78
+#: src/App/View/Calendar/CalendarTaxonomyView.php:97
 msgid "Clear tag filter"
 msgstr "Filtre de tags effacés"
 
-#: src/App/View/Calendar/CalendarTaxonomyView.php:79
-#: src/App/View/Event/EventSingleView.php:231
-#: src/Settings/Elements/SettingsCatsTagsFilter.php:40
+#: src/App/View/Calendar/CalendarTaxonomyView.php:98
+#: src/App/View/Event/EventSingleView.php:242
+#: src/Settings/Elements/SettingsCatsTagsFilter.php:41
 msgid "Tags"
 msgstr "Étiquettes"
 
@@ -1507,15 +1495,15 @@ msgstr "Semaine %s"
 msgid "W%s"
 msgstr "N° sem. %s "
 
-#: src/App/View/Event/EventSingleView.php:226
+#: src/App/View/Event/EventSingleView.php:237
 msgid "When:"
 msgstr "Quand:"
 
-#: src/App/View/Event/EventSingleView.php:227
+#: src/App/View/Event/EventSingleView.php:238
 msgid "Where:"
 msgstr "Où:"
 
-#: src/App/View/Event/EventContentView.php:311
+#: src/App/View/Event/EventContentView.php:364
 msgid "Back to Calendar"
 msgstr "Retour au calendrier"
 
@@ -1580,50 +1568,50 @@ msgid "Event draft updated. <a target=\"_blank\" href=\"%s\">Preview event</a>"
 msgstr "Brouillon de l&#39;événement mis à jour. <a target=\"_blank\" href=\"%s\">Aperçu de l&#39;événement</a>"
 
 #. translators: Url
-#: src/App/View/Event/EventSingleView.php:92
+#: src/App/View/Event/EventSingleView.php:96
 #, php-format
 msgid ""
 "This post was replicated from another site's <a href=\"%s\" title=\"iCalendar feed\">\n"
 "                <i class=\"ai1ec-fa ai1ec-fa-calendar\"></i> calendar feed</a>."
 msgstr "Ce message a été reproduit à partir d&#39;un autre site. <a href=\"%s\" title=\"Flux iCalendar\"><i class=\"ai1ec-fa ai1ec-fa-calendar\"></i>Flux du calendrier</a> ."
 
-#: src/App/View/Event/EventSingleView.php:104
+#: src/App/View/Event/EventSingleView.php:108
 msgid "View original"
 msgstr "Voir l'original"
 
 #. translators: Timezone
-#: src/App/View/Event/EventSingleView.php:187
+#: src/App/View/Event/EventSingleView.php:191
 #, php-format
 msgid "Event was created in the %s time zone"
 msgstr "L'événement a été créé dans le fuseau horaire %s"
 
-#: src/App/View/Event/EventSingleView.php:225
+#: src/App/View/Event/EventSingleView.php:236
 msgid "Add to Calendar"
 msgstr "Ajouter au calendrier"
 
-#: src/App/View/Event/EventSingleView.php:248
+#: src/App/View/Event/EventSingleView.php:259
 msgid "Cost:"
 msgstr "Coût:"
 
-#: src/App/View/Event/EventSingleView.php:262
+#: src/App/View/Event/EventSingleView.php:274
 msgid "Contact:"
 msgstr "Contact:"
 
-#: src/App/View/Event/EventSingleView.php:249
+#: src/App/View/Event/EventSingleView.php:260
 msgid "Free"
 msgstr "Gratuit"
 
-#: src/App/View/Event/EventSingleView.php:228
+#: src/App/View/Event/EventSingleView.php:239
 msgid "Repeats"
 msgstr "Répétitions"
 
 #. translators: Date
-#: src/App/View/Event/EventSingleView.php:308
+#: src/App/View/Event/EventSingleView.php:320
 #, php-format
 msgid "Edit this occurrence (%s)"
 msgstr "Modifier cette occurrence (%s)"
 
-#: src/App/View/Event/EventTaxonomyView.php:257
+#: src/App/View/Event/EventTaxonomyView.php:258
 msgid "Category image"
 msgstr "Image de catégorie"
 
@@ -1995,11 +1983,11 @@ msgstr "Coutume..."
 msgid "Enter custom font(s)"
 msgstr "Saisissez la ou les polices personnalisées"
 
-#: src/Settings/HtmlFactory.php:141
+#: src/Settings/HtmlFactory.php:142
 msgid "Choose a date using calendar"
 msgstr "Choisissez une date à l'aide du calendrier."
 
-#: src/Settings/HtmlFactory.php:312
+#: src/Settings/HtmlFactory.php:317
 msgid "Tags (optional)"
 msgstr "Étiquettes (facultatif)"
 
@@ -2053,18 +2041,18 @@ msgid "CSS width, e.g. 45em"
 msgstr "Largeur CSS, p. ex. 45em"
 
 #. translators: 1: calendar theme name that was not found, 2: calendar theme name now used, e.g. plana
-#: src/App/Controller/BootstrapController.php:204
+#: src/App/Controller/BootstrapController.php:205
 #, php-format
 msgid "The calendar theme \"%1$s\" was not found and has been replaced by the theme \"%2$s\"."
 msgstr "Le thème de calendrier « %1$s » est introuvable et a été remplacé par le thème « %2$s »."
 
 #. translators: %s: calendar theme name, e.g. plana
-#: src/App/Controller/BootstrapController.php:214
+#: src/App/Controller/BootstrapController.php:215
 #, php-format
 msgid "The calendar theme setting was invalid and has been reset to the theme \"%s\"."
 msgstr "Le réglage du thème de calendrier n'était pas valide et a été réinitialisé au thème « %s »."
 
-#: src/App/Controller/BootstrapController.php:226
+#: src/App/Controller/BootstrapController.php:227
 msgid "Choose your calendar theme again under Events > Calendar Themes."
 msgstr "Choisissez à nouveau votre thème de calendrier sous Événements > Thèmes de calendrier."
 
@@ -2075,6 +2063,7 @@ msgid "%1$d event or feed fields contain HTML entities like %2$s, stored by earl
 msgstr "%1$d champs d'événements ou de flux contiennent des entités HTML comme %2$s, enregistrées par des versions antérieures."
 
 #: src/App/Controller/EscapingRepairController.php:94
+#: src/App/Controller/ExclusionRepairController.php:159
 msgid "Review and repair"
 msgstr "Vérifier et réparer"
 
@@ -2089,10 +2078,11 @@ msgid "Repaired %1$d fields of %2$d events and feeds."
 msgstr "%1$d champs de %2$d événements et flux réparés."
 
 #: src/App/Controller/EscapingRepairController.php:184
+#: src/App/Controller/ExclusionRepairController.php:76
 msgid "You are not allowed to do this."
 msgstr "Vous n'êtes pas autorisé à faire cela."
 
-#: src/App/Controller/FeedsController.php:138
+#: src/App/Controller/FeedsController.php:139
 msgid ""
 "Configure which other calendars your own calendar subscribes to.\n"
 "                        You can add any calendar that provides an iCalendar (.ics) feed.\n"
@@ -2100,47 +2090,47 @@ msgid ""
 "                        imported periodically."
 msgstr "Configurez les autres calendriers auxquels votre calendrier est abonné. Vous pouvez ajouter tout calendrier qui fournit un flux iCalendar (.ics). Saisissez ci-dessous la ou les URL de flux : les événements de ces flux seront importés régulièrement."
 
-#: src/App/Controller/FeedsController.php:147
+#: src/App/Controller/FeedsController.php:148
 msgid "Hide cost/free on imported events"
 msgstr "Masquer le prix/gratuit des événements importés"
 
-#: src/App/Controller/FeedsController.php:162
+#: src/App/Controller/FeedsController.php:165
 msgid "Feed url (required)"
 msgstr "URL du flux (obligatoire)"
 
-#: src/App/Controller/FeedsController.php:163
+#: src/App/Controller/FeedsController.php:166
 msgid "Event categories"
 msgstr "Catégories d'événements"
 
-#: src/App/Controller/FeedsController.php:177
+#: src/App/Controller/FeedsController.php:180
 msgid "Post status for imported events"
 msgstr "Statut de publication des événements importés"
 
 #. translators: %s: reason the feed could not be read.
-#: src/App/Controller/FeedsController.php:550
+#: src/App/Controller/FeedsController.php:546
 #, php-format
 msgid "The provided feed didn't return valid ics data: %s"
 msgstr "Le flux n'a pas renvoyé de données ics valides : %s"
 
-#: src/App/Controller/FeedsController.php:574
+#: src/App/Controller/FeedsController.php:570
 msgid ""
 "If a certificate authority installed on this server issued the feed's certificate, enable\n"
 "                            Settings → Advanced → \"Trust this server's CA certificates for feeds\"."
 msgstr "Si une autorité de certification installée sur ce serveur a émis le certificat du flux, activez Paramètres → Avancé → « Faire confiance aux certificats CA de ce serveur pour les flux »."
 
 #. translators: 1: feed url, 2: error message.
-#: src/App/Controller/FeedsController.php:593
+#: src/App/Controller/FeedsController.php:589
 #, php-format
 msgid "Importing the feed \"%1$s\" failed: %2$s"
 msgstr "L'import du flux « %1$s » a échoué : %2$s"
 
 #. translators: 1: feed name, 2: what happened during the import.
-#: src/App/Controller/FeedsController.php:618
+#: src/App/Controller/FeedsController.php:614
 #, php-format
 msgid "Importing the feed \"%1$s\": %2$s"
 msgstr "Import du flux « %1$s » : %2$s"
 
-#: src/App/Controller/FeedsController.php:849
+#: src/App/Controller/FeedsController.php:845
 msgid "Invalid nonce or permission"
 msgstr "Nonce invalide ou autorisation manquante"
 
@@ -2172,29 +2162,29 @@ msgid ""
 "                        it. Reason: %2$s"
 msgstr "La règle de répétition de « %1$s » ne peut pas être écrite dans le flux iCalendar et a été omise. Raison : %2$s"
 
-#: src/App/Controller/MapsController.php:73
+#: src/App/Controller/MapsController.php:80
 msgid "Search for location"
 msgstr "Rechercher un lieu"
 
-#: src/App/Controller/MapsController.php:75
+#: src/App/Controller/MapsController.php:82
 msgid "Nothing found."
 msgstr "Aucun résultat."
 
-#: src/App/Controller/RestController.php:75
+#: src/App/Controller/RestController.php:123
 msgid "All caches were cleared and the calendar CSS was rebuilt."
 msgstr "Tous les caches ont été vidés et le CSS du calendrier a été reconstruit."
 
 #. translators: %s: error message
-#: src/App/Controller/RestController.php:79
+#: src/App/Controller/RestController.php:127
 #, php-format
 msgid "Twig cache cleared. The calendar CSS was not rebuilt, the previous CSS stays in place. Error: %s"
 msgstr "Cache Twig vidé. Le CSS du calendrier n'a pas été reconstruit, le CSS précédent est conservé. Erreur : %s"
 
-#: src/App/Controller/RestController.php:104
+#: src/App/Controller/RestController.php:152
 msgid "The tables were converted. They now store all characters."
 msgstr "Les tables ont été converties. Elles enregistrent désormais tous les caractères."
 
-#: src/App/Controller/RestController.php:112
+#: src/App/Controller/RestController.php:160
 msgid "Not every table was converted; those keep their charset."
 msgstr "Toutes les tables n'ont pas été converties ; celles-ci gardent leur jeu de caractères."
 
@@ -2358,16 +2348,8 @@ msgid ""
 "                     Ensure date_default_timezone_get() will return `UTC`"
 msgstr "WordPress exige que le fuseau horaire PHP par défaut soit UTC. Cette extension le suppose aussi. Assurez-vous que date_default_timezone_get() renvoie `UTC`."
 
-#. translators: Link options-general timezone settings
-#: src/App/Model/Date/Timezones.php:446
-#, php-format
-msgid ""
-"OSEC fixed your site’s timezone for you.\n"
-"                                 Please verify in %s <em>Timezone</em> dropdown menu."
-msgstr "OSEC a corrigé le fuseau horaire de votre site. Veuillez le vérifier dans le menu déroulant <em>Fuseau horaire</em> de %s."
-
 #. translators: 1: number of events, 2: maximum length.
-#: src/App/Model/IcsImportExportParser.php:583
+#: src/App/Model/IcsImportExportParser.php:600
 #, php-format
 msgid "%1$s event was not imported: its UID is longer than %2$s characters."
 msgid_plural "%1$s events were not imported: their UIDs are longer than %2$s characters."
@@ -2375,7 +2357,7 @@ msgstr[0] "%1$s événement n'a pas été importé : son UID dépasse %2$s carac
 msgstr[1] "%1$s événements n'ont pas été importés : leurs UID dépassent %2$s caractères."
 
 #. translators: %s: number of values.
-#: src/App/Model/IcsImportExportParser.php:596
+#: src/App/Model/IcsImportExportParser.php:625
 #, php-format
 msgid "%s value was too long for the calendar and was shortened or left out."
 msgid_plural "%s values were too long for the calendar and were shortened or left out."
@@ -2383,7 +2365,7 @@ msgstr[0] "%s valeur était trop longue pour le calendrier et a été raccourcie
 msgstr[1] "%s valeurs étaient trop longues pour le calendrier et ont été raccourcies ou omises."
 
 #. translators: %s: number of events.
-#: src/App/Model/IcsImportExportParser.php:608
+#: src/App/Model/IcsImportExportParser.php:637
 #, php-format
 msgid "The repeat rule of %s event is not valid and was ignored."
 msgid_plural "The repeat rules of %s events are not valid and were ignored."
@@ -2391,7 +2373,7 @@ msgstr[0] "La règle de répétition de %s événement n'est pas valide et a ét
 msgstr[1] "Les règles de répétition de %s événements ne sont pas valides et ont été ignorées."
 
 #. translators: 1: number of events, 2: number of instances.
-#: src/App/Model/IcsImportExportParser.php:620
+#: src/App/Model/IcsImportExportParser.php:649
 #, php-format
 msgid "%1$s event repeats more often than the calendar stores, only %2$s occurrences were created."
 msgid_plural ""
@@ -2401,7 +2383,7 @@ msgstr[0] "%1$s événement se répète plus souvent que le calendrier n'en enre
 msgstr[1] "%1$s événements se répètent plus souvent que le calendrier n'en enregistre, seules %2$s occurrences chacun ont été créées."
 
 #. translators: 1: event title, 2: number of instances.
-#: src/App/Model/PostTypeEvent/EventEditing.php:295
+#: src/App/Model/PostTypeEvent/EventEditing.php:350
 #, php-format
 msgid ""
 "\"%1$s\" repeats more often than the calendar stores. Only the first %2$s occurrences\n"
@@ -2409,7 +2391,7 @@ msgid ""
 msgstr "« %1$s » se répète plus souvent que le calendrier n'en enregistre. Seules les %2$s premières occurrences ont été créées, la série se termine donc plus tôt que ne le prévoit sa règle de répétition."
 
 #. translators: 1: event title, 2: recurrence rule, 3: reason.
-#: src/App/Model/PostTypeEvent/EventEditing.php:313
+#: src/App/Model/PostTypeEvent/EventEditing.php:368
 #, php-format
 msgid ""
 "The repeat rule of \"%1$s\" is not valid and was ignored, the event was saved as a\n"
@@ -2417,13 +2399,13 @@ msgid ""
 msgstr "La règle de répétition de « %1$s » n'est pas valide et a été ignorée, l'événement a été enregistré comme événement unique. Règle : %2$s Raison : %3$s"
 
 #. translators: 1: event title, 2: field name, 3: maximum length.
-#: src/App/Model/PostTypeEvent/EventEditing.php:343
+#: src/App/Model/PostTypeEvent/EventEditing.php:398
 #, php-format
 msgid "\"%1$s\": the field \"%2$s\" is longer than %3$s characters and was shortened."
 msgstr "« %1$s » : le champ « %2$s » dépasse %3$s caractères et a été raccourci."
 
 #. translators: 1: event title, 2: field name, 3: maximum length.
-#: src/App/Model/PostTypeEvent/EventEditing.php:348
+#: src/App/Model/PostTypeEvent/EventEditing.php:403
 #, php-format
 msgid "\"%1$s\": the field \"%2$s\" is longer than %3$s characters and was not saved."
 msgstr "« %1$s » : le champ « %2$s » dépasse %3$s caractères et n'a pas été enregistré."
@@ -2519,36 +2501,29 @@ msgid ""
 "                            that protects against multiple calendar output"
 msgstr "Ignorer la vérification in_the_loop() qui empêche l'affichage multiple du calendrier"
 
-#: src/App/Model/Settings.php:803
-msgid ""
-"Try enabling this option if your calendar does not appear on the calendar page.\n"
-"                            It is needed for compatibility with a small number of themes that call\n"
-"                            <code>the_content()</code> from outside of The Loop. Leave disabled otherwise."
-msgstr "Essayez d'activer cette option si votre calendrier n'apparaît pas sur la page du calendrier. Elle est nécessaire pour quelques thèmes qui appellent <code>the_content()</code> en dehors de The Loop. Sinon, laissez-la désactivée."
-
-#: src/App/Model/Settings.php:818
+#: src/App/Model/Settings.php:821
 msgid ""
 "Renders calendar views on the client rather than the server;\n"
 "                            significantly improves performance."
 msgstr "Génère les vues du calendrier dans le navigateur plutôt que sur le serveur ; nettement plus rapide."
 
-#: src/App/Model/Settings.php:831
+#: src/App/Model/Settings.php:834
 msgid ""
 "Link CSS in <code>&lt;head&gt;</code>\n"
 "                            section when file cache is unavailable."
 msgstr "Lier le CSS dans la section <code>&lt;head&gt;</code> lorsque le cache de fichiers n'est pas disponible."
 
-#: src/App/Model/Settings.php:836
+#: src/App/Model/Settings.php:839
 msgid ""
 "Serve CSS as a link if file cache is not enabled rather than have\n"
 "                            it output inline (recommended)."
 msgstr "Servir le CSS sous forme de lien plutôt qu'en ligne si le cache de fichiers n'est pas activé (recommandé)."
 
-#: src/App/Model/Settings.php:849
+#: src/App/Model/Settings.php:852
 msgid "Trust this server's CA certificates for feeds"
 msgstr "Faire confiance aux certificats CA de ce serveur pour les flux"
 
-#: src/App/Model/Settings.php:850
+#: src/App/Model/Settings.php:853
 msgid ""
 "Feeds are fetched with certificate verification against the list of certificate\n"
 "                            authorities that comes with WordPress. Enable to also accept certificates issued by\n"
@@ -2557,7 +2532,7 @@ msgid ""
 "                            Certificates are still verified."
 msgstr "Les flux sont récupérés avec une vérification du certificat par rapport à la liste des autorités de certification fournie avec WordPress. Activez cette option pour accepter aussi les certificats émis par des autorités installées sur ce serveur, comme une autorité d'entreprise ou locale (« cURL error 60: unable to get local issuer certificate »). Les certificats restent vérifiés."
 
-#: src/App/Model/Settings.php:868
+#: src/App/Model/Settings.php:871
 msgid ""
 "Optional. Use this JavaScript-based shortcut to place the\n"
 "                            calendar a DOM element other than the usual page content container\n"
@@ -2567,11 +2542,11 @@ msgid ""
 "                            calendar. Will only work if selector is outside the page content loop."
 msgstr "Facultatif. Utilisez ce raccourci JavaScript pour placer le calendrier dans un autre élément DOM que le conteneur habituel du contenu de la page, si vous ne pouvez pas créer de modèle de page adapté pour la page du calendrier. Saisissez pour cela un sélecteur CSS qui désigne un seul élément DOM. Tout le balisage existant dans la cible sera remplacé par le calendrier. Ne fonctionne que si le sélecteur se trouve en dehors de la boucle de contenu."
 
-#: src/App/Model/Settings.php:885
+#: src/App/Model/Settings.php:888
 msgid "What Osec adds to your robots.txt file"
 msgstr "Ce qu'Osec ajoute à votre fichier robots.txt"
 
-#: src/App/Model/Settings.php:889
+#: src/App/Model/Settings.php:892
 msgid ""
 "The Robot Exclusion Standard, also known as the Robots Exclusion Protocol or\n"
 "                        <code><a href=\"https://en.wikipedia.org/wiki/Robots.txt\" target=\"_blank\">robots.txt</a></code>\n"
@@ -2582,145 +2557,135 @@ msgid ""
 "                        If you maintain a static robots.txt you should copy over above directives."
 msgstr "Le protocole d'exclusion des robots, aussi appelé protocole <code><a href=\"https://en.wikipedia.org/wiki/Robots.txt\" target=\"_blank\">robots.txt</a></code>, est une convention qui indique aux robots d'indexation et autres robots coopératifs s'ils peuvent accéder à tout ou partie d'un site web par ailleurs public.<br />Le fichier est créé dynamiquement via <a href=\"/?robots=1\" target=\"_blank\">/?robots=1</a> et devrait correspondre à <a href=\"/robots.txt\" target=\"_blank\">/robots.txt</a>. Si vous gérez un robots.txt statique, recopiez-y les directives ci-dessus."
 
-#: src/App/Model/Settings.php:900
+#: src/App/Model/Settings.php:903
 msgid "Save settings and reload page to generate."
 msgstr "Enregistrez les paramètres et rechargez la page pour le générer."
 
-#: src/App/Model/Settings.php:915
+#: src/App/Model/Settings.php:918
 msgid "Display print icon to print calendar without site header or footer."
 msgstr "Afficher une icône d'impression pour imprimer le calendrier sans l'en-tête ni le pied de page du site."
 
-#: src/App/Model/Settings.php:927
+#: src/App/Model/Settings.php:930
 msgid "Display events in calendar time zone"
 msgstr "Afficher les événements dans le fuseau horaire du calendrier"
 
-#: src/App/Model/Settings.php:931
+#: src/App/Model/Settings.php:934
 msgid ""
 "If this box is checked events will appear in the calendar time zone with time zone\n"
 "                            information displayed on the event details page."
 msgstr "Si cette case est cochée, les événements apparaissent dans le fuseau horaire du calendrier et le fuseau horaire est indiqué sur la page de l'événement."
 
-#: src/App/Model/Settings.php:944
+#: src/App/Model/Settings.php:947
 msgid "Enable event location"
 msgstr "Activer le lieu de l'événement"
 
-#: src/App/Model/Settings.php:948
+#: src/App/Model/Settings.php:951
 msgid "Add and display event location information."
 msgstr "Ajouter et afficher les informations sur le lieu de l'événement."
 
-#: src/App/Model/Settings.php:960
+#: src/App/Model/Settings.php:963
 msgid "Enable excerpt"
 msgstr "Activer l'extrait"
 
-#: src/App/Model/Settings.php:964
+#: src/App/Model/Settings.php:967
 msgid "Allow custom excerpts and use them where appropriate. Falling back to autogenerated excerpts."
 msgstr "Autoriser les extraits personnalisés et les utiliser là où c'est pertinent. À défaut, les extraits générés automatiquement sont utilisés."
 
-#: src/App/Model/Settings.php:976
+#: src/App/Model/Settings.php:979
 msgid "Show location in event titles in calendar views"
 msgstr "Afficher le lieu dans les titres d'événements des vues du calendrier"
 
-#: src/App/Model/Settings.php:988
+#: src/App/Model/Settings.php:991
 msgid "Enable maps for event location"
 msgstr "Activer les cartes pour le lieu de l'événement"
 
-#: src/App/Model/Settings.php:992
+#: src/App/Model/Settings.php:995
 msgid "Add and display event location maps. Requires event locations."
 msgstr "Ajouter et afficher des cartes du lieu de l'événement. Nécessite les lieux d'événements."
 
-#: src/App/Model/Settings.php:1004
+#: src/App/Model/Settings.php:1007
 msgid " Hide Maps until clicked"
 msgstr " Masquer les cartes jusqu'au clic"
 
-#: src/App/Model/Settings.php:1016
-msgid "Disable address autocomplete function"
-msgstr "Désactiver la saisie semi-automatique des adresses"
-
-#: src/App/Model/Settings.php:1028
+#: src/App/Model/Settings.php:1060
 msgid "Display link to google maps"
 msgstr "Afficher un lien vers Google Maps"
 
-#: src/App/Model/Settings.php:1040
+#: src/App/Model/Settings.php:1072
 msgid "Display link to OpenStreetMaps"
 msgstr "Afficher un lien vers OpenStreetMap"
 
-#: src/App/Model/Settings.php:1052
+#: src/App/Model/Settings.php:1084
 msgid "Map zoom level"
 msgstr "Niveau de zoom de la carte"
 
-#: src/App/Model/Settings.php:1063
+#: src/App/Model/Settings.php:1095
 msgid "Map max zoom level"
 msgstr "Niveau de zoom maximal de la carte"
 
-#: src/App/Model/Settings.php:1074
+#: src/App/Model/Settings.php:1106
 msgid "Map height (frontend)"
 msgstr "Hauteur de la carte (site public)"
 
-#: src/App/Model/Settings.php:1077
+#: src/App/Model/Settings.php:1109
 msgid ""
 "It is recommended to use absolute values like rem or px.\n"
 "                        Leaflet sets its own font-size, placeholder- and map-height may vary using em."
 msgstr "Il est recommandé d'utiliser des valeurs absolues comme rem ou px. Leaflet définit sa propre taille de police, avec em la hauteur de l'espace réservé et de la carte peut varier."
 
-#: src/App/Model/Settings.php:1090
-msgid ""
-"Use the configured region (WordPress locale)\n"
-"                            to bias the address autocomplete function "
-msgstr "Utiliser la région configurée (langue de WordPress) pour orienter la saisie semi-automatique des adresses "
-
-#: src/App/Model/Settings.php:1103
+#: src/App/Model/Settings.php:1135
 msgid "Enable organizer contact"
 msgstr "Activer le contact de l'organisateur"
 
-#: src/App/Model/Settings.php:1107
+#: src/App/Model/Settings.php:1139
 msgid "Add and display organizer contact information for events."
 msgstr "Ajouter et afficher les coordonnées de l'organisateur des événements."
 
-#: src/App/Model/Settings.php:1119
+#: src/App/Model/Settings.php:1151
 msgid "Enable Event cost and Tickets "
 msgstr "Activer le prix et les billets "
 
-#: src/App/Model/Settings.php:1123
+#: src/App/Model/Settings.php:1155
 msgid "Add and display event coast and buy tickets url."
 msgstr "Ajouter et afficher le prix de l'événement et l'URL d'achat des billets."
 
-#: src/App/Model/Settings.php:1135
+#: src/App/Model/Settings.php:1167
 msgid "Enable comments on events"
 msgstr "Activer les commentaires sur les événements"
 
-#: src/App/Model/Settings.php:1139
+#: src/App/Model/Settings.php:1171
 msgid "Enables comments on events post type."
 msgstr "Active les commentaires pour le type de contenu événement."
 
-#: src/App/Model/Settings.php:1151
+#: src/App/Model/Settings.php:1183
 msgid "Enable Shortcodes"
 msgstr "Activer les codes courts"
 
-#: src/App/Model/Settings.php:1155
+#: src/App/Model/Settings.php:1187
 msgid "Enables Osec shortcodes. Disabling will not remove any shortcodes from content, but hide them"
 msgstr "Active les codes courts d'Osec. Les désactiver ne les retire pas du contenu, mais les masque."
 
-#: src/App/View/Admin/AdminPageAddEvent.php:67
+#: src/App/View/Admin/AdminPageAddEvent.php:68
 msgid "Event location"
 msgstr "Lieu de l'événement"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:90
+#: src/App/View/Admin/AdminPageAddEvent.php:91
 msgid "Organizer contact"
 msgstr "Contact de l'organisateur"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:383
+#: src/App/View/Admin/AdminPageAddEvent.php:385
 msgid "Coordinates"
 msgstr "Coordonnées GPS"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:384
+#: src/App/View/Admin/AdminPageAddEvent.php:386
 msgid "Use your own coordinates"
 msgstr "Utiliser vos propres coordonnées GPS"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:390
+#: src/App/View/Admin/AdminPageAddEvent.php:392
 msgid "Show Map on event"
 msgstr "Afficher la carte sur l'événement"
 
-#: src/App/View/Admin/AdminPageAddEvent.php:411
+#: src/App/View/Admin/AdminPageAddEvent.php:413
 msgid "Hide event cost"
 msgstr "Masquer le prix de l'événement"
 
@@ -2736,7 +2701,7 @@ msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
 #: src/App/View/Admin/AdminPageManageThemes.php:66
-#: src/App/View/Admin/AdminThemeList.php:323
+#: src/App/View/Admin/AdminThemeList.php:324
 msgid "The template files are located in"
 msgstr "Les fichiers de modèle se trouvent dans"
 
@@ -2750,6 +2715,7 @@ msgid "Earlier versions of the calendar stored some event and feed fields with H
 msgstr "Les versions antérieures du calendrier enregistraient certains champs d'événements et de flux avec des entités HTML : « D&D » était enregistré sous la forme « D&amp;D ». La réparation décode un niveau. Vérifiez la liste : une valeur dans laquelle vous avez saisi « &amp; » volontairement serait aussi modifiée."
 
 #: src/App/View/Admin/AdminPageRepairEscaping.php:74
+#: src/App/View/Admin/AdminPageRepairExclusions.php:82
 msgid "Nothing to repair."
 msgstr "Rien à réparer."
 
@@ -2782,6 +2748,7 @@ msgstr[0] "Réparer %d champ"
 msgstr[1] "Réparer %d champs"
 
 #: src/App/View/Admin/AdminPageRepairEscaping.php:91
+#: src/App/View/Admin/AdminPageRepairExclusions.php:111
 msgid "Same from the command line:"
 msgstr "La même chose en ligne de commande :"
 
@@ -2836,13 +2803,13 @@ msgstr "Page précédente"
 msgid "Next page"
 msgstr "Page suivante"
 
-#: src/App/View/Calendar/CalendarPageView.php:139
+#: src/App/View/Calendar/CalendarPageView.php:140
 msgid ""
 "There was an error loading calendar.\n"
 "                        Please contact site administrator and inform him to configure calendar views."
 msgstr "Une erreur s'est produite lors du chargement du calendrier. Veuillez contacter l'administration du site pour qu'elle configure les vues du calendrier."
 
-#: src/App/View/Calendar/CalendarPageView.php:224
+#: src/App/View/Calendar/CalendarPageView.php:225
 msgid "Filter by"
 msgstr "Filtrer par"
 
@@ -2887,7 +2854,7 @@ msgstr "Semaine suivante"
 msgid "Could not read fallback image"
 msgstr "Impossible de lire l'image de remplacement"
 
-#: src/App/View/Event/EventContentView.php:312
+#: src/App/View/Event/EventContentView.php:365
 msgid "Back to events"
 msgstr "Retour aux événements"
 
@@ -2899,11 +2866,11 @@ msgstr "Voir sur Google Maps"
 msgid "View on OpenStreetMap"
 msgstr "Voir sur OpenStreetMap"
 
-#: src/App/View/Event/EventSingleView.php:229
+#: src/App/View/Event/EventSingleView.php:240
 msgid "Excluding"
 msgstr "Sauf"
 
-#: src/App/View/Event/EventSingleView.php:312
+#: src/App/View/Event/EventSingleView.php:324
 msgid "Edit event"
 msgstr "Modifier l'événement"
 
@@ -2912,7 +2879,7 @@ msgid "Unknown calendar theme."
 msgstr "Thème de calendrier inconnu."
 
 #. translators: Url to cloned event
-#: src/Command/CommandClone.php:112
+#: src/Command/CommandClone.php:138
 #, php-format
 msgid "The event %1$s was cloned succesfully. <a href=\"%2$s\">Edit cloned event</a>"
 msgstr "L'événement %1$s a été dupliqué avec succès. <a href=\"%2$s\">Modifier l'événement dupliqué</a>"
@@ -3002,6 +2969,7 @@ msgstr "Les modèles sont reconstruits lors du prochain affichage de page."
 msgid "Settings and theme options are not changed."
 msgstr "Les paramètres et les options du thème ne sont pas modifiés."
 
+#: src/App/View/Admin/AdminPageRepairExclusions.php:89
 #: src/Settings/Elements/SettingsCache.php:156
 msgid "Status"
 msgstr "État"
@@ -3092,7 +3060,7 @@ msgstr "Taille de police CSS"
 
 #. translators: %s: taxonomy name
 #: calendar_block/build/index.js:2
-#: calendar_block/src/components/TaxonomySelect.js:72
+#: calendar_block/src/components/TaxonomySelect.js:74
 #, js-format
 msgid "Filter by %s"
 msgstr "Filtrer par %s"
@@ -3339,33 +3307,33 @@ msgstr "Arrière-plans et lignes"
 msgid "Text sizes"
 msgstr "Tailles de texte"
 
-#: src/Command/SaveThemeOptions.php:55
+#: src/Command/SaveThemeOptions.php:56
 msgid "not a valid value"
 msgstr "valeur non valide"
 
 #. translators: 1: setting name, 2: why the value was refused, 3: what the setting holds now
-#: src/Command/SaveThemeOptions.php:82
+#: src/Command/SaveThemeOptions.php:83
 #, php-format
 msgid "%1$s: %2$s (%3$s)"
 msgstr "%1$s : %2$s (%3$s)"
 
-#: src/Command/SaveThemeOptions.php:86
+#: src/Command/SaveThemeOptions.php:87
 msgid "previous value kept"
 msgstr "valeur précédente conservée"
 
-#: src/Command/SaveThemeOptions.php:87
+#: src/Command/SaveThemeOptions.php:88
 msgid "default used"
 msgstr "valeur par défaut utilisée"
 
-#: src/Command/SaveThemeOptions.php:91
+#: src/Command/SaveThemeOptions.php:92
 msgid "Theme options were updated, except these settings:"
 msgstr "Les options du thème ont été mises à jour, sauf ces réglages :"
 
-#: src/Command/SaveThemeOptions.php:125
+#: src/Command/SaveThemeOptions.php:126
 msgid "refers to itself"
 msgstr "fait référence à lui-même"
 
-#: src/Command/SaveThemeOptions.php:126
+#: src/Command/SaveThemeOptions.php:127
 msgid "is also a background, so it cannot follow the text colour (currentColor)"
 msgstr "est aussi un arrière-plan, il ne peut donc pas suivre la couleur du texte (currentColor)"
 
@@ -3403,3 +3371,309 @@ msgstr "votre thème ne le définit pas : %s"
 #: src/Theme/CssVarValue.php:407
 msgid "your theme does not set it"
 msgstr "votre thème ne le définit pas"
+
+#. translators: number of events
+#: src/App/Controller/ExclusionRepairController.php:89
+#, fuzzy, php-format
+msgid "Repaired %d event."
+msgid_plural "Repaired %d events."
+msgstr[0] "%d événement réparé."
+msgstr[1] "%d événements réparés."
+
+#. translators: list of event titles
+#: src/App/Controller/ExclusionRepairController.php:100
+#, fuzzy, php-format
+msgid "These events could not be repaired: %s"
+msgstr "Ces événements n'ont pas pu être réparés : %s"
+
+#. translators: number of events
+#: src/App/Controller/ExclusionRepairController.php:148
+#, fuzzy, php-format
+msgid "%d repeating event shows too few dates, because an earlier version stored its excluded dates wrongly."
+msgid_plural "%d repeating events show too few dates, because an earlier version stored their excluded dates wrongly."
+msgstr[0] "%d événement récurrent affiche trop peu de dates, car une version précédente a mal enregistré ses dates exclues."
+msgstr[1] "%d événements récurrents affichent trop peu de dates, car une version précédente a mal enregistré leurs dates exclues."
+
+#: src/App/Controller/FeedsController.php:155
+#, fuzzy
+msgid ""
+"Events given in UTC get the feed's time zone (X-WR-TIMEZONE) or, without one, the site's.\n"
+"                        The time of the event does not change."
+msgstr "Les événements en UTC reçoivent le fuseau horaire du flux (X-WR-TIMEZONE) ou, à défaut, celui du site. L'heure de l'événement ne change pas."
+
+#. translators: 1: event title, 2: event URL, 3: reason.
+#: src/App/Controller/ImportExportController.php:222
+#, fuzzy, php-format
+msgid ""
+"The address of \"%1$s\" (%2$s) cannot be written to the iCalendar feed and was left out of it.\n"
+"                        Reason: %3$s"
+msgstr "L'adresse de « %1$s » (%2$s) ne peut pas être écrite dans le flux iCalendar et a été omise. Raison : %3$s"
+
+#. translators: %s: error message of the HTTP request
+#: src/App/Controller/MapsController.php:280
+#, fuzzy, php-format
+msgid "the service could not be reached (%s)"
+msgstr "le service est injoignable (%s)"
+
+#. translators: %d: HTTP status code
+#: src/App/Controller/MapsController.php:288
+#, fuzzy, php-format
+msgid "the search answered with HTTP status %d"
+msgstr "la recherche a répondu avec le statut HTTP %d"
+
+#: src/App/Controller/MapsController.php:298
+#, fuzzy
+msgid "the search did not answer with a list of places"
+msgstr "la recherche n'a pas répondu avec une liste de lieux"
+
+#. translators: 1: template file name, 2: its directory.
+#: src/App/Controller/ThemeOverrideCheckController.php:125
+#, fuzzy, php-format
+msgid "Your calendar theme's own %1$s (in %2$s) still prints the former category and tag lists. The filters are searchable selects now, so this template shows empty links and no colours."
+msgstr "Le fichier %1$s propre à votre thème de calendrier (dans %2$s) affiche encore les anciennes listes de catégories et d'étiquettes. Les filtres sont désormais des listes de sélection avec recherche, ce modèle affiche donc des liens vides et aucune couleur."
+
+#. translators: %s: constant name.
+#: src/App/Controller/ThemeOverrideCheckController.php:135
+#, fuzzy, php-format
+msgid "Update it from the bundled theme it is based on (vortex or plana) and redo your changes there. For a theme based on vortex, defining %s as true in wp-config.php brings the former links and colours back for now."
+msgstr "Mettez-le à jour à partir du thème fourni sur lequel il est basé (vortex ou plana) et refaites-y vos modifications. Pour un thème basé sur vortex, définir %s à true dans wp-config.php rétablit pour l'instant les anciens liens et couleurs."
+
+#. translators: 1: the site's fixed offset, e.g. "UTC+10:00" 2: link to the settings
+#: src/App/Model/Date/Timezones.php:471
+#, fuzzy, php-format
+msgid "Your site timezone is a fixed offset (%1$s). The calendar needs a timezone by name, so it uses UTC for all events instead. Please select a city, or UTC, as Timezone in %2$s."
+msgstr "Le fuseau horaire de votre site est un décalage fixe (%1$s). Le calendrier a besoin d'un fuseau horaire nommé et utilise donc UTC pour tous les événements. Veuillez choisir une ville, ou UTC, comme fuseau horaire dans %2$s."
+
+#: src/App/Model/Date/Timezones.php:478
+#, fuzzy
+msgid "Settings > General"
+msgstr "Réglages > Général"
+
+#. translators: %s: number of events.
+#: src/App/Model/IcsImportExportParser.php:613
+#, fuzzy, php-format
+msgid "%s event was not imported: it has no start date (DTSTART)."
+msgid_plural "%s events were not imported: they have no start date (DTSTART)."
+msgstr[0] "%s événement n'a pas été importé : il n'a pas de date de début (DTSTART)."
+msgstr[1] "%s événements n'ont pas été importés : ils n'ont pas de date de début (DTSTART)."
+
+#: src/App/Model/PostTypeEvent/EventParent.php:93
+#, fuzzy
+msgid "Sorry, you are not allowed to edit this event."
+msgstr "Désolé, vous n'êtes pas autorisé à modifier cet événement."
+
+#: src/App/Model/PostTypeEvent/EventParent.php:98
+#, fuzzy
+msgid "This occurrence could not be saved."
+msgstr "Cette occurrence n'a pas pu être enregistrée."
+
+#: src/App/Model/Settings.php:803
+#, fuzzy
+msgid ""
+"Try enabling this option if your calendar does not appear on the calendar page,\n"
+"                            or the event details do not appear on event pages.\n"
+"                            It is needed for compatibility with a small number of themes that call\n"
+"                            <code>the_content()</code> from outside of The Loop. Leave disabled otherwise,\n"
+"                            and always with page builders such as Avada: with this option on, event details\n"
+"                            can appear several times on event pages."
+msgstr "Essayez d'activer cette option si votre calendrier n'apparaît pas sur la page du calendrier ou si les détails de l'événement n'apparaissent pas sur les pages d'événements. Elle est nécessaire pour la compatibilité avec un petit nombre de thèmes qui appellent <code>the_content()</code> en dehors de la boucle (The Loop). Sinon, laissez-la désactivée, et toujours avec les constructeurs de pages comme Avada : avec cette option activée, les détails de l'événement peuvent apparaître plusieurs fois sur les pages d'événements."
+
+#: src/App/Model/Settings.php:1019
+#, fuzzy
+msgid "Address search service (Nominatim API URL)"
+msgstr "Service de recherche d'adresses (URL de l'API Nominatim)"
+
+#: src/App/Model/Settings.php:1022
+#, fuzzy
+msgid ""
+"Enter the https URL of a Nominatim-compatible address search service,\n"
+"                            e.g. https://nominatim.example.org/. Other services and http URLs are not accepted."
+msgstr "Saisissez l'URL https d'un service de recherche d'adresses compatible avec Nominatim, par ex. https://nominatim.example.org/. Les autres services et les URL http ne sont pas acceptés."
+
+#: src/App/Model/Settings.php:1027
+#, fuzzy
+msgid ""
+"Leave empty to use the public OpenStreetMap Nominatim service\n"
+"                            (https://nominatim.openstreetmap.org/). Enter the https URL of your own\n"
+"                            Nominatim-compatible service to use that instead. Searches go from the editor's\n"
+"                            browser directly to this service."
+msgstr "Laissez vide pour utiliser le service public Nominatim d'OpenStreetMap (https://nominatim.openstreetmap.org/). Saisissez l'URL https de votre propre service compatible avec Nominatim pour l'utiliser à la place. Les recherches vont directement du navigateur de la personne qui édite à ce service."
+
+#: src/App/Model/Settings.php:1042
+#, fuzzy
+msgid "Search addresses while typing"
+msgstr "Rechercher les adresses pendant la saisie"
+
+#: src/App/Model/Settings.php:1046
+#, fuzzy
+msgid ""
+"Off: the address search runs when you press Enter. The usage policy of the public\n"
+"                            Nominatim service forbids searching while typing, so enable this only with your own\n"
+"                            address search service."
+msgstr "Désactivé : la recherche d'adresses se lance lorsque vous appuyez sur Entrée. Les conditions d'utilisation du service public Nominatim interdisent la recherche pendant la saisie, activez donc cette option uniquement avec votre propre service de recherche d'adresses."
+
+#: src/App/Model/Settings.php:1122
+#, fuzzy
+msgid ""
+"Limit the address search to the country of the site language\n"
+"                            (e.g. en_US: USA only)"
+msgstr "Limiter la recherche d'adresses au pays de la langue du site (par ex. en_US : États-Unis uniquement)"
+
+#: src/App/View/Admin/AdminPageRepairExclusions.php:29
+#: src/App/View/Admin/AdminPageRepairExclusions.php:71
+#, fuzzy
+msgid "Repair excluded dates"
+msgstr "Réparer les dates exclues"
+
+#: src/App/View/Admin/AdminPageRepairExclusions.php:73
+#, fuzzy
+msgid "Versions 1.1.15 to 1.2.0 stored excluded dates of these repeating events wrongly, so they show only their first date. Repairing brings back every date except the excluded ones."
+msgstr "Les versions 1.1.15 à 1.2.0 ont mal enregistré les dates exclues de ces événements récurrents, qui n'affichent donc que leur première date. La réparation rétablit toutes les dates sauf celles qui sont exclues."
+
+#: src/App/View/Admin/AdminPageRepairExclusions.php:77
+#, fuzzy
+msgid "This cannot be undone. If you already added missing dates of an event by hand, they will show twice: delete your copies, or the event, afterwards."
+msgstr "Cette action est irréversible. Si vous avez déjà ajouté à la main des dates manquantes d'un événement, elles apparaîtront deux fois : supprimez ensuite vos copies, ou l'événement."
+
+#: src/App/View/Admin/AdminPageRepairExclusions.php:83
+#, fuzzy
+msgid "These events cannot be repaired automatically. Open each one to fix it by hand."
+msgstr "Ces événements ne peuvent pas être réparés automatiquement. Ouvrez-les un par un pour les corriger à la main."
+
+#: src/App/View/Admin/AdminPageRepairExclusions.php:88
+#, fuzzy
+msgid "Event"
+msgstr "Événement"
+
+#: src/App/View/Admin/AdminPageRepairExclusions.php:90
+#, fuzzy
+msgid "Stays excluded"
+msgstr "Reste exclue"
+
+#: src/App/View/Admin/AdminPageRepairExclusions.php:91
+#, fuzzy
+msgid "Note"
+msgstr "Remarque"
+
+#: src/App/View/Admin/AdminPageRepairExclusions.php:93
+#, fuzzy
+msgid "Has edited occurrences: check them, an original date may show next to its edited copy."
+msgstr "A des occurrences modifiées : vérifiez-les, une date d'origine peut apparaître à côté de sa copie modifiée."
+
+#: src/App/View/Admin/AdminPageRepairExclusions.php:97
+#, fuzzy
+msgid "Cannot be repaired: its repeat rule or excluded dates are not usable. Open the event to set them."
+msgstr "Réparation impossible : sa règle de répétition ou ses dates exclues sont inutilisables. Ouvrez l'événement pour les définir."
+
+#. translators: number of events
+#: src/App/View/Admin/AdminPageRepairExclusions.php:108
+#, fuzzy, php-format
+msgid "Repair %d event"
+msgid_plural "Repair %d events"
+msgstr[0] "Réparer %d événement"
+msgstr[1] "Réparer %d événements"
+
+#: src/App/View/Calendar/CalendarTaxonomyView.php:99
+#, fuzzy
+msgid "Clear all category filters"
+msgstr "Effacer tous les filtres de catégorie"
+
+#: src/App/View/Calendar/CalendarTaxonomyView.php:100
+#, fuzzy
+msgid "Clear all tag filters"
+msgstr "Effacer tous les filtres d'étiquette"
+
+#. translators: %s: Category or tag name.
+#: src/App/View/Calendar/CalendarTaxonomyView.php:102
+#, fuzzy, php-format
+msgid "Remove %s"
+msgstr "Retirer %s"
+
+#. translators: %d: Number of picked or removed terms not applied yet.
+#: src/App/View/Calendar/CalendarTaxonomyView.php:104
+#, fuzzy, php-format
+msgid "Apply (%d)"
+msgstr "Appliquer (%d)"
+
+#: src/App/View/Calendar/CalendarTaxonomyView.php:105
+#, fuzzy
+msgid "Changes not applied yet. Close the list or press Enter to apply."
+msgstr "Modifications pas encore appliquées. Fermez la liste ou appuyez sur Entrée pour les appliquer."
+
+#: src/App/View/Calendar/CalendarTaxonomyView.php:110
+#, fuzzy
+msgid "Calendar updated."
+msgstr "Calendrier mis à jour."
+
+#. translators: %s: Comma-separated names of the selected categories and tags.
+#: src/App/View/Calendar/CalendarTaxonomyView.php:112
+#, fuzzy, php-format
+msgid "Filtered by: %s."
+msgstr "Filtré par : %s."
+
+#: src/App/View/Calendar/CalendarTaxonomyView.php:113
+#, fuzzy
+msgid "Filter by category"
+msgstr "Filtrer par catégorie"
+
+#: src/App/View/Calendar/CalendarTaxonomyView.php:114
+#, fuzzy
+msgid "Filter by tag"
+msgstr "Filtrer par étiquette"
+
+#: src/App/View/Calendar/CalendarTaxonomyView.php:121
+#, fuzzy
+msgid "Type to search"
+msgstr "Tapez pour rechercher"
+
+#: src/App/View/Calendar/CalendarTaxonomyView.php:122
+#, fuzzy
+msgid "No results"
+msgstr "Aucun résultat"
+
+#: src/Command/RenderEvent.php:58
+#, fuzzy
+msgid "Bad request: instance_id must be a positive number."
+msgstr "Requête incorrecte : instance_id doit être un nombre positif."
+
+#: src/Command/RenderEvent.php:59
+#, fuzzy
+msgid "Bad Request"
+msgstr "Requête incorrecte"
+
+#: src/Command/RenderEvent.php:86
+#, fuzzy
+msgid "That date isn't on this event any more, so here's the event."
+msgstr "Cette date ne fait plus partie de cet événement, voici donc l'événement."
+
+#: src/Command/SaveAbstract.php:74
+#, fuzzy
+msgid "Sorry, you are not allowed to change these settings."
+msgstr "Désolé, vous n'êtes pas autorisé à modifier ces paramètres."
+
+#: src/Command/SaveSettings.php:142
+#, fuzzy
+msgid "Settings saved."
+msgstr "Paramètres enregistrés."
+
+#: src/Command/SaveSettings.php:187
+#, fuzzy
+msgid ""
+"Settings not saved: the address search service must be an https URL,\n"
+"                    e.g. https://nominatim.example.org/."
+msgstr "Paramètres non enregistrés : le service de recherche d'adresses doit être une URL https, par ex. https://nominatim.example.org/."
+
+#. translators: 1: service URL, 2: reason, e.g. "the search answered with HTTP status 404"
+#: src/Command/SaveSettings.php:203
+#, fuzzy, php-format
+msgid "Settings not saved: %1$s is not a Nominatim search API: %2$s."
+msgstr "Paramètres non enregistrés : %1$s n'est pas une API de recherche Nominatim : %2$s."
+
+#. translators: 1, 2: link to the setting "Search addresses while typing"; 3, 4: link to the setting "Address search service".
+#: src/Command/SaveSettings.php:241
+#, fuzzy, php-format
+msgid ""
+"%1$sSearch addresses while typing%2$s is on, but the address search uses the public\n"
+"                        Nominatim service, whose usage policy forbids this. Set %3$syour own address search\n"
+"                        service%4$s, or turn searching while typing off."
+msgstr "%1$sRechercher les adresses pendant la saisie%2$s est activé, mais la recherche d'adresses utilise le service public Nominatim, dont les conditions d'utilisation l'interdisent. Indiquez %3$svotre propre service de recherche d'adresses%4$s ou désactivez la recherche pendant la saisie."
