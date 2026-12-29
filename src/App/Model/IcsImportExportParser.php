@@ -78,7 +78,7 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
         $cal           = Vcalendar::factory([IcalInterface::UNIQUE_ID => $unique]);
 
         try {
-            $parsed = $cal->parse($arguments['source']);
+            $parsed = $cal->parse($this->strip_tzid_leading_slash($arguments['source']));
         } catch (\Throwable $exception) {
             // iCalcreator validates the whole calendar while parsing, so a single
             // malformed property (a RRULE the RFC does not allow, for example)
@@ -661,6 +661,43 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
         // Update parent/child relations.
         $this->process_parent_child_relations();
         return $output;
+    }
+
+    /**
+     * Removes the leading slash libical/Evolution put in front of time zone names ("/Europe/Stockholm").
+     *
+     * iCalcreator creates a DateTimeZone for every TZID while parsing. Only PHP built with the system tzdata
+     * (Debian, Ubuntu) accepts the slash; others reject the whole feed. Only names that are IANA zones without
+     * the slash are changed, in the TZID property and in TZID parameters. A feed without such a name is
+     * returned unchanged.
+     *
+     * @param  string  $source  The feed's calendar text.
+     *
+     * @return string The calendar text, unfolded if a name was changed.
+     */
+    protected function strip_tzid_leading_slash(string $source): string
+    {
+        $unfolded = preg_replace('/\r?\n[ \t]/', '', $source);
+        if (! is_string($unfolded) || ! preg_match('/TZID[:=]"?\//i', $unfolded)) {
+            return $source;
+        }
+        $zones    = array_flip(DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC));
+        $replaced = 0;
+        $result   = preg_replace_callback(
+            // The TZID property, or a TZID parameter before the property value (no ':' in front of it).
+            '/^(TZID:|[^:\r\n]*;TZID=)("?)\/+([^";:,\r\n]+)/im',
+            function ($found) use ($zones, &$replaced) {
+                if (! isset($zones[$found[3]])) {
+                    return $found[0];
+                }
+                ++$replaced;
+
+                return $found[1] . $found[2] . $found[3];
+            },
+            $unfolded
+        );
+
+        return ($replaced && is_string($result)) ? $result : $source;
     }
 
     /**
@@ -1400,7 +1437,8 @@ class IcsImportExportParser extends OsecBaseClass implements ImportExportParserI
     {
         static $identifiers = null;
         $identifiers ??= array_flip(DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC));
-        $timezone = (string)$event->get('timezone_name');
+        // Stored by older versions on PHP with the system tzdata: libical's "/Europe/Stockholm".
+        $timezone = ltrim((string)$event->get('timezone_name'), '/');
         if ('UTC' === $timezone || isset($identifiers[$timezone])) {
             return $timezone;
         }

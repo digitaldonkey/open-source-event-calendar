@@ -546,6 +546,11 @@ class Timezones extends OsecBaseClass
             return $zone;
         }
 
+        // libical/Evolution write "/Europe/Stockholm". Only PHP built with the system tzdata accepts that.
+        if (is_string($zone) && str_starts_with($zone, '/') && '' !== ltrim($zone, '/')) {
+            return $this->get_name(ltrim($zone, '/'));
+        }
+
         if (is_null($zone) || (is_numeric($zone) && 0.0 === (float) $zone)) {
             return 'UTC';
         }

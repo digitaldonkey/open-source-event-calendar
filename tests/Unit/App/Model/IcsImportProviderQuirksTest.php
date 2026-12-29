@@ -16,7 +16,7 @@ use Osec\Tests\Utilities\TestBase;
  * - A VEVENT without DTSTART is left out and reported; the rest of the feed still imports.
  * - Europe/London keeps its zone in winter (iCalcreator 2.41 made it UTC, patched).
  * - Zone names that are not current IANA names (old ones Google still writes, "Asia/Calcutta"; libical's
- *   "/Europe/Stockholm") keep their zone, so a series keeps its wall clock across DST. Since 1.0.7 they were
+ *   "/Europe/Stockholm", stored without the slash on every PHP build) keep their zone, so a series keeps its wall clock across DST. Since 1.0.7 they were
  *   stored as UTC (`Timezones::get_name()`).
  *
  * @group ics
@@ -159,7 +159,7 @@ class IcsImportProviderQuirksTest extends TestBase
     {
         return [
             'IANA'                 => ['Europe/Stockholm', 'Europe/Stockholm'],
-            'libical, one segment' => ['/Europe/Stockholm', '/Europe/Stockholm'],
+            'libical, one segment' => ['/Europe/Stockholm', 'Europe/Stockholm'],
         ];
     }
 
@@ -212,11 +212,42 @@ class IcsImportProviderQuirksTest extends TestBase
         $this->assertSame('Asia/Calcutta', $timezones->get_name('Asia/Calcutta'));
         $this->assertSame('Europe/Kiev', $timezones->get_name('Europe/Kiev'));
         $this->assertSame('America/New_York', $timezones->get_name('US/Eastern'));
-        $this->assertSame('/Europe/Stockholm', $timezones->get_name('/Europe/Stockholm'));
+        $this->assertSame('Europe/Stockholm', $timezones->get_name('/Europe/Stockholm'));
         $this->assertFalse($timezones->get_name('My Custom Zone'));
         $this->assertSame('UTC', $timezones->get_name(null));
         // No name: the guesser finds none, so Timezones::get() falls back to the site zone (as before 1.0.7).
         $this->assertFalse($timezones->get_name(''));
         $this->assertSame('UTC', $timezones->get_name('0'));
+    }
+
+    /**
+     * The slash goes before parsing: PHP with its bundled tzdata (php.net builds, CI) rejects "/Europe/Stockholm"
+     * in iCalcreator's parse(), PHP with the system tzdata (Debian) accepts it, so the import test alone passes
+     * on Debian either way.
+     */
+    public function test_tzid_leading_slash_is_removed_before_parsing()
+    {
+        global $osec_app;
+        $parser = IcsImportExportParser::factory($osec_app);
+        $strip  = new \ReflectionMethod($parser, 'strip_tzid_leading_slash');
+
+        $source = "BEGIN:VTIMEZONE\r\nTZID:/Europe/Stockholm\r\nEND:VTIMEZONE\r\n"
+            . "DTSTART;TZID=/Europe\r\n /Stockholm:20250320T100000\r\n"
+            . "DTEND;VALUE=DATE-TIME;TZID=\"/Europe/Berlin\":20250320T110000\r\n"
+            . "EXDATE;TZID=/freeassociation.sourceforge.net/Europe/Berlin:20250327T100000\r\n"
+            . "DESCRIPTION:Use DTSTART;TZID=/Europe/Paris\r\n";
+
+        $this->assertSame(
+            "BEGIN:VTIMEZONE\r\nTZID:Europe/Stockholm\r\nEND:VTIMEZONE\r\n"
+            . "DTSTART;TZID=Europe/Stockholm:20250320T100000\r\n"
+            . "DTEND;VALUE=DATE-TIME;TZID=\"Europe/Berlin\":20250320T110000\r\n"
+            . "EXDATE;TZID=/freeassociation.sourceforge.net/Europe/Berlin:20250327T100000\r\n"
+            . "DESCRIPTION:Use DTSTART;TZID=/Europe/Paris\r\n",
+            $strip->invoke($parser, $source)
+        );
+
+        // Nothing to change: the feed is passed on as it came, folds included.
+        $plain = "DTSTART;TZID=Europe/Stockholm:20250320T100000\r\nDESCRIPTION:a\r\n b\r\n";
+        $this->assertSame($plain, $strip->invoke($parser, $plain));
     }
 }

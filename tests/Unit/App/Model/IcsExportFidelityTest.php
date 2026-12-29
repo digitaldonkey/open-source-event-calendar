@@ -127,6 +127,23 @@ class IcsExportFidelityTest extends TestBase
         $this->assertSame(['RDATE;VALUE=DATE:20250501'], $this->exported([$event], 'RDATE'));
     }
 
+    public function test_zone_stored_with_leading_slash_exports_by_its_name()
+    {
+        global $osec_app;
+
+        // Before 1.2.3, PHP with the system tzdata stored libical's "/Europe/Stockholm" as it came.
+        $post_id = self::factory()->post->create(['post_type' => OSEC_POST_TYPE]);
+        $event = new Event($osec_app, [
+            'post_id'       => $post_id,
+            'post'          => get_post($post_id),
+            'start'         => new DT('2025-03-20 10:00:00', 'Europe/Stockholm'),
+            'end'           => new DT('2025-03-20 11:00:00', 'Europe/Stockholm'),
+            'timezone_name' => '/Europe/Stockholm',
+        ]);
+
+        $this->assertSame(['DTSTART;TZID=Europe/Stockholm:20250320T100000'], $this->exported([$event], 'DTSTART'));
+    }
+
     public function test_all_day_series_until_is_a_date()
     {
         $events = $this->import('https://example.org/ride-until.ics', self::all_day_series_with_moved_occurrence());
