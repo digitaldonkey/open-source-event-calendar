@@ -149,8 +149,10 @@ async function waitForModules(driver, names) {
 /**
  * Console errors and failed requests since the last call.
  *
- * Ignored: requests the page makes to other sites (map tiles, gravatar) and
- * the favicon, which say nothing about the plugin's JS.
+ * Ignored: requests the page makes to other sites (map tiles, gravatar),
+ * the favicon, and the unload handler WordPress core's TinyMCE registers in its
+ * editor iframe (newer Chrome reports it as a permissions policy violation),
+ * none of which say anything about the plugin's JS.
  */
 async function assertNoConsoleErrors(driver, context) {
     const entries = await driver.manage().logs().get(logging.Type.BROWSER);
@@ -159,6 +161,7 @@ async function assertNoConsoleErrors(driver, context) {
         .filter(e => e.level.value >= logging.Level.SEVERE.value)
         .map(e => e.message)
         .filter(m => !/favicon\.ico/.test(m))
+        .filter(m => !/\/wp-includes\/js\/tinymce\/tinymce\.min\.js\S* \d+ Permissions policy violation: unload is not allowed in this document\.$/.test(m))
         .filter(m => !/^https?:\/\//.test(m) || m.includes(host));
     assert.deepStrictEqual(errors, [], `${context}: browser console errors`);
 }

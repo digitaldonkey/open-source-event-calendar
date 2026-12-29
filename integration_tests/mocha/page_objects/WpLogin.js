@@ -11,6 +11,10 @@ class WpLogin extends BasePage {
      * we need to perform logout on server side,
      * as driver.deleteAllCookies() does not work.
      *
+     * Reads the logout URL from the (hidden) admin bar link instead of hovering the
+     * menu open: other admin bar items, such as "Database: SQLite", shift the menu
+     * away from where a hover lands.
+     *
      * @returns {Promise<void>}
      */
     async doLogout(){
@@ -18,13 +22,8 @@ class WpLogin extends BasePage {
         if (!isLoggedIn) {
             return;
         }
-        // Hover logout
-        const popupTrigger = await this.getElement(By.id('wp-admin-bar-top-secondary'));
-        const actions = this.driver.actions({async: true});
-        await actions.move({origin: popupTrigger}).perform();
-        const logoutLink = await this.getElement(By.css('#wp-admin-bar-logout a'));
+        const logoutLink = await this.driver.findElement(By.css('#wp-admin-bar-logout a'));
         const logoutUrl = await logoutLink.getAttribute('href');
-        await this.waitToSeeWhatHappens(500, true)
         await this.go_to_url(logoutUrl);
     }
 
