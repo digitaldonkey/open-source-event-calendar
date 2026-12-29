@@ -20,7 +20,7 @@ that needs to tell an admin something goes through it:
   dispatch (`->send()`), so a new notice needs **no new hook registration**.
 - `are_notices_available($importance)` does the screen gating for you: importance `0` shows only on the
   calendar's own screens (`AccessControl::is_all_events_page()`, `are_we_editing_our_post()` — i.e. the event
-  edit screen), `1` adds Plugins/Updates, `2` adds the Dashboard.
+  edit screen), `1` adds Plugins/Updates, `2` adds the Dashboard and Settings > General.
 - `$persistent = true` renders the dismiss button wired to `wp_ajax_osec_dismiss_notice`
   (`NotificationAdmin::dismiss_notice()`). A non-persistent message is deleted the first time it is shown.
 - Messages are keyed by `sha1` of the entity, so storing the same message twice does not stack it.

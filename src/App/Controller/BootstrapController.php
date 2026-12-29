@@ -6,6 +6,7 @@ use Osec\App\Model\DatabaseCharset;
 use Osec\App\Model\DatabaseSchema;
 use Osec\App\Model\Date\DateFormatsFrontend;
 use Osec\App\Model\Date\DT;
+use Osec\App\Model\Date\Timezones;
 use Osec\App\Model\Notifications\NotificationAdmin;
 use Osec\App\Model\PostTypeEvent\ContentNotEmptyCheck;
 use Osec\App\Model\PostTypeEvent\EditPostActions;
@@ -515,6 +516,15 @@ class BootstrapController
                 function () use ($app) {
                     NotificationAdmin::factory($app)->send();
                 }
+            );
+
+            // Before send(): the notice must match the setting of this request, not of the settings save before it.
+            add_action(
+                'admin_notices',
+                function () use ($app) {
+                    Timezones::factory($app)->notify_fixed_offset();
+                },
+                9
             );
 
             add_action(

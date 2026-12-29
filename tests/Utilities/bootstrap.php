@@ -35,9 +35,12 @@ require_once "{$osec_tests_dir}/includes/functions.php";
  */
 function osec_manually_load_plugin()
 {
-    // Let's set a timezone in WP-settings. We need it at least for the Week start calculation.
-    // update_option('timezone_string', ini_get('date.timezone'));
-    // TODO Shoule be unecessary. Remove?
+    // The tests expect a site in Europe/Berlin. WordPress's test install has no zone name; OSEC up to 1.2.2 wrote
+    // php.ini's zone (Europe/Berlin here and in CI) into it, 1.2.3 no longer does. A case with its own site
+    // settings (OSEC_TEST_SITE_OPTIONS, below) keeps them.
+    if (! getenv('OSEC_TEST_SITE_OPTIONS')) {
+        update_option('timezone_string', 'Europe/Berlin');
+    }
 
     // Emmulate DOCUMENT_ROOT.
     // ABSPATH is defined as sys_get_temp_dir()./wordpress/
@@ -89,6 +92,46 @@ function osec_activate_test_plugin()
         throw new Exception('Error WP upload Error');
     }
     CachePath::clean_and_check_dir($wp_upload['basedir'] . OSEC_FILE_CACHE_WP_UPLOAD_DIR);
+}
+
+/*
+ * Site settings for one test case in its own process (see SiteTimezoneTest).
+ *
+ * OSEC reads the site time zone while WordPress loads, so a test body is too late to change it. A test run in a
+ * separate process passes its settings in the environment variable OSEC_TEST_SITE_OPTIONS, JSON
+ * {"options": {"<option>": <value>}, "ini": {"<php.ini setting>": "<value>"}}. Options become pre_option filters,
+ * so the shared test database stays untouched. Writes to them are blocked and recorded in
+ * $GLOBALS['osec_test_option_writes'], admin notices are recorded in $GLOBALS['osec_test_notices'] instead of stored.
+ */
+$osec_test_site = json_decode((string) getenv('OSEC_TEST_SITE_OPTIONS'), true);
+if (is_array($osec_test_site)) {
+    foreach ($osec_test_site['ini'] ?? [] as $osec_ini_name => $osec_ini_value) {
+        ini_set($osec_ini_name, $osec_ini_value);
+    }
+    $GLOBALS['osec_test_option_writes'] = [];
+    $GLOBALS['osec_test_notices']       = [];
+    foreach ($osec_test_site['options'] ?? [] as $osec_option => $osec_value) {
+        // Last word: WordPress filters pre_option_gmt_offset itself.
+        tests_add_filter("pre_option_{$osec_option}", fn() => $osec_value, PHP_INT_MAX);
+        tests_add_filter(
+            "pre_update_option_{$osec_option}",
+            function ($value, $old_value) use ($osec_option) {
+                $GLOBALS['osec_test_option_writes'][$osec_option] = $value;
+                return $old_value;
+            },
+            10,
+            2
+        );
+    }
+    tests_add_filter(
+        'osec_admin_notification_pre_store',
+        function ($pre, $message) {
+            $GLOBALS['osec_test_notices'][] = $message;
+            return true;
+        },
+        10,
+        2
+    );
 }
 
 tests_add_filter('muplugins_loaded', 'osec_manually_load_plugin');

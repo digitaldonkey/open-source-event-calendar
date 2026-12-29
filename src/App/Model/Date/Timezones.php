@@ -406,7 +406,7 @@ class Timezones extends OsecBaseClass
      * Approach is as follows:
      * - check user profile for timezone preference;
      * - if user has no preference - check site for timezone selection;
-     * - if site has no selection - raise notice and use 'UTC'.
+     * - if site has no selection (a fixed offset) - use 'UTC', see notify_fixed_offset().
      *
      * @return string Olson timezone string identifier.
      */
@@ -431,48 +431,55 @@ class Timezones extends OsecBaseClass
                 }
             }
 
-            // Fallback on PHP Timezone.
-            if ($default_timezone === 'UTC' || !is_string($default_timezone)) {
-                $php_tz = ini_get('date.timezone');
-                if (!empty($php_tz)) {
-                    $default_timezone = $php_tz;
-                    // Sets WP-Settings Timezone.
-                    $this->app->options->set('timezone_string', $php_tz);
-
-                    // TODO only displayed when on Osec pages :/
-                    NotificationAdmin::factory($this->app)->store(
-                        sprintf(
-                            /* translators: Link options-general timezone settings */
-                            __(
-                                'OSEC fixed your site’s timezone for you.
-                                 Please verify in %s <em>Timezone</em> dropdown menu.',
-                                'open-source-event-calendar'
-                            ),
-                            '<a href="' . admin_url('options-general.php') .
-                            '">' . __('Settings', 'open-source-event-calendar') . '</a>'
-                        ),
-                        'error'
-                    );
-                }
-            }
+            // No zone name (WordPress "UTC+0", "UTC+10"): UTC, see notify_fixed_offset(). Never write the setting
+            // and never take php.ini's zone, which WordPress ignores (1.0.7 to 1.2.2 did both).
             if (!is_string($default_timezone)) {
                 $default_timezone = 'UTC';
-                NotificationAdmin::factory($this->app)->store(
-                    sprintf(
-                    /* translators: Link options-general timezone settings */
-                        __(
-                            'Please select site timezone in %s <em>Timezone</em> dropdown menu.',
-                            'open-source-event-calendar'
-                        ),
-                        '<a href="' . admin_url('options-general.php') .
-                        '">' . __('Settings', 'open-source-event-calendar') . '</a>'
-                    ),
-                    'error'
-                );
             }
         }
 
         return $default_timezone;
+    }
+
+    /**
+     * Asks the admin to select a timezone by name when the site has a fixed offset ("UTC+10"), for which
+     * get_default_timezone() uses UTC.
+     *
+     * Runs on admin_notices, right before the notices are shown, so it reflects this request's setting: a notice
+     * stored while the settings form is saved would still name the old offset on the page after saving.
+     * WordPress itself stops on an invalid timezone_string, so an empty one is the fixed offset case.
+     * Only for users who may change the setting, and only where the notice shows: send() drops a notice on any
+     * other screen, so storing it there would only write and delete it on every admin page.
+     *
+     * @wp_hook admin_notices
+     *
+     * @return void
+     */
+    public function notify_fixed_offset(): void
+    {
+        $notifications = NotificationAdmin::factory($this->app);
+        if (
+            '' !== (string) $this->app->options->get('timezone_string', '')
+            || ! current_user_can('manage_options')
+            || ! $notifications->are_notices_available(2)
+        ) {
+            return;
+        }
+        $notifications->store(
+            sprintf(
+                /* translators: 1: the site's fixed offset, e.g. "UTC+10:00" 2: link to the settings */
+                __(
+                    // phpcs:ignore Generic.Files.LineLength.TooLong
+                    'Your site timezone is a fixed offset (%1$s). The calendar needs a timezone by name, so it uses UTC for all events instead. Please select a city, or UTC, as Timezone in %2$s.',
+                    'open-source-event-calendar'
+                ),
+                esc_html('UTC' . wp_timezone_string()),
+                '<a href="' . esc_url(admin_url('options-general.php#timezone_string')) . '">' .
+                esc_html__('Settings > General', 'open-source-event-calendar') . '</a>'
+            ),
+            'error',
+            2
+        );
     }
 
     /**

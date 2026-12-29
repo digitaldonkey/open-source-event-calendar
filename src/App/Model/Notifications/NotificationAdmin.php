@@ -54,7 +54,7 @@ class NotificationAdmin extends NotificationAbstract
      *   Levels of importance are as following:
      *       - 0 - messages limited to Ai1EC pages;
      *       - 1 - messages limited to [0] and Plugins/Updates pages;
-     *       - 2 - messages limited to [1] and Dashboard.
+     *       - 2 - messages limited to [1], Dashboard and Settings > General.
      * @param  array  $recipients  List of message recipients.
      * @param  bool  $persistent  If set to true, messages needs to be dismissed by user.
      *
@@ -236,11 +236,11 @@ class NotificationAdmin extends NotificationAbstract
      * Check whereas our notices should be displayed on this page.
      *
      * Limits notices to Ai1EC pages and WordPress "Plugins", "Updates" pages.
-     * Important notices are also displayable in WordPress "Dashboard".
+     * Important notices are also displayable in WordPress "Dashboard" and "Settings > General".
      * Levels of importance (see $importance) are as following:
      *     - 0 - messages limited to Ai1EC pages;
      *     - 1 - messages limited to [0] and Plugins/Updates pages;
-     *     - 2 - messages limited to [1] and Dashboard.
+     *     - 2 - messages limited to [1], Dashboard and Settings > General.
      *
      * @param  int  $importance  The level of importance. See above for details.
      *
@@ -267,6 +267,8 @@ class NotificationAdmin extends NotificationAbstract
         $allow_on = ['plugins', 'update-core'];
         if ($importance > 1) {
             $allow_on[] = 'dashboard';
+            // Where the site timezone is set, see Timezones::get_default_timezone().
+            $allow_on[] = 'options-general';
         }
 
         return is_object($screen)
